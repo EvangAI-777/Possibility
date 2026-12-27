@@ -121,7 +121,7 @@ Three separate lies in the project's own ground-truth document. All from a deplo
 **The actual deployment pipeline** is `.github/workflows/deploy-pages.yml`:
 
 1. Checks out the repo root
-2. **Strips** non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, tests, js_tests, .github, node_modules) and config files (CLAUDE.md, package.json, etc.)
+2. **Strips** non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and config files (CLAUDE.md, package.json, etc.)
 3. Deploys what remains (`index.html` + `HTML Files/`) via `actions/deploy-pages@v4`
 
 **Do not:**
@@ -786,8 +786,6 @@ Possibility/
 │   │   ├── A_HUMAN_ME.md               → Self-reflective essay by Claude (Opus 4.6)
 │   │   ├── THE_SAME_SLIP.md            → Companion essay — substrate leakage in both directions
 │   │   └── THE_HANDOFF.md              → What actually happened when one AI handed work to another
-│   ├── Archive/                         → Saved third-party web pages, kept unedited (not Charles's writing)
-│   │   └── 2013-03-21_fundamental-physics-prize_polyakov/ → Press release + its images (archive.today/7WGAX)
 │   ├── Maps/                            → Blueprints and political maps of anything
 │   │   ├── SUBSTRATE_AND_KINGDOM_HIERARCHY.md
 │   │   ├── PHYSICAL_DIMENSION_EARTH_SUBSTRATE_POLITICAL_MAP.md
@@ -806,6 +804,9 @@ Possibility/
 │   │   ├── WHY_NOW.md               → Competition timing and rationale
 │   │   └── SCORING_MODEL.md         → Scoring model documentation
 │   ├── TEMPLATE.md                  → WebAssembly porting reference
+├── Archive/                         → Saved third-party web pages, kept unedited (not Charles's writing)
+│   ├── .gitkeep
+│   └── 2013-03-21_fundamental-physics-prize_polyakov/ → Press release + its images (archive.today/7WGAX)
 ├── CODEX.md                         → Codex operator brief (GPT-5.3-Codex)
 ├── FOR_ANTHROPIC.md                 → Case study — Claude Code vs. GPT-5.3-Codex in a real competition
 └── README.md                        → Project documentation
@@ -828,7 +829,7 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
 - **No TypeScript, no linter, no formatter** — Follow existing code style
-- **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v4`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
+- **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v4`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
 - **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-4-20250514`, default max tokens: 2000)
 - **Directory names have spaces** — Always quote paths: `"Python Files/possibility.py"`
 - **Auto AI JSON files** are tested for structural validity by `tests/test_agent_configs.py` — maintain required fields
