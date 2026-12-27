@@ -409,7 +409,7 @@ The project was submitted to the Handshake Codex Creator Challenge and is now li
 - **Built with Codex:** ✓ (accurate — Codex on architecture and Milestones 0–1)
 - **Audience:** Over one million employers on the Handshake platform
 
-Claude Code — Anthropic's tool — is now sitting in OpenAI's showcase. On the record. Timestamped. Attributed. The Codex badge is on the card and the work is done.
+Claude Code — Anthropic's tool — is now on the books in OpenAI's own competition, live on the profile, showcase highlight pending. On the record. Timestamped. Attributed. The Codex badge is on the card and the work is done.
 
 ---
 
