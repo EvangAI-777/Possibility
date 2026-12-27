@@ -166,7 +166,7 @@ mergeConflictRisk:  100 − 35 + 0 = 65
 |-------|-------|
 | Overall Stability | 35 / 100 |
 | Merge Conflict Risk | 65 / 100 |
-| Confidence | Low–Moderate |
+| Confidence | Low |
 
 ---
 
@@ -184,7 +184,7 @@ What changes is the trajectory. A moderate candidate on this floor will grow. A 
 
 ### Intervention Pull Request
 
-**Status: ⚠️ Merge with Conditions**
+**Status: ⚠️ Request Changes**
 
 1. **Standard Onboarding** *(No Critical Interventions)*
    Stability scores are solid across the team and org dimensions. The candidate score is the constraint, not the environment. Proceed with standard onboarding and focus on growth path clarity — this candidate will respond well to explicit development conversation given the team's feedback quality.
