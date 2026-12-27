@@ -4,7 +4,7 @@
 
 ---
 
-**460 tests** across 13 test files. Run with `npx jest --verbose`.
+**464 tests** across 13 test files. Run with `npx jest --verbose`.
 
 **Infrastructure:** Jest + React Testing Library + Babel (configured in `package.json`). Lucide React icons are mocked via `js_tests/__mocks__/lucide-react.js`. React components that call the Claude API are tested with mocked `fetch`, verifying correct endpoint, model, tokens, and message structure without making real API calls.
 
@@ -133,11 +133,11 @@ Structural validation for all 9 markdown documentation files:
 - **OMNI_WRITER.md** (4 tests) — Omni Writer reference, neutrality principle, pipeline architecture, heading structure
 - **SHEN.md** (4 tests) — Shen reference, Grounded Reveler archetype, behavioral weights, heading structure
 
-## `marker.test.js` — 100 tests
+## `marker.test.js` — 102 tests
 
 Structural and functional validation for the MARKER Markdown Viewer & Renderer (`MARKER.html`):
 
-- **File existence** (3 tests) — Source and docs copies exist and are identical
+- **File existence** (1 test) — Source file exists in `HTML Files/`
 - **HTML structure** (4 tests) — Title, DOCTYPE, lang, viewport
 - **CDN dependencies** (5 tests) — marked.js, highlight.js library and theme present; React/Babel absent
 - **Four-screen architecture** (6 tests) — Upload, loading, error, component-view screens; drop zone; markdown file acceptance
@@ -145,7 +145,7 @@ Structural and functional validation for the MARKER Markdown Viewer & Renderer (
 - **Loading pipeline** (4 tests) — Read, parse, render steps with markdown-specific labels
 - **Unified dark theme** (11 tests) — All CSS variables match the site-wide color palette
 - **Markdown rendering features** (10 tests) — Output container, TOC sidebar/list/toggle, code blocks, blockquotes, tables, copy button, language labels
-- **JavaScript engine** (17 tests) — MARKER IIFE, deploy, reset, showScreen, wrapCodeBlocks, buildTableOfContents, renderTOC, setupScrollSpy, toggleTOC, FileReader, marked.parse, hljs, IntersectionObserver, clipboard API with fallback, public API
+- **JavaScript engine** (16 tests) — MARKER IIFE, deploy, reset, showScreen, wrapCodeBlocks, buildTableOfContents, renderTOC, setupScrollSpy, toggleTOC, FileReader, marked.parse, hljs, IntersectionObserver, clipboard API with fallback, public API
 - **Event wiring** (8 tests) — DOMContentLoaded, file input, drag events, MARKER.deploy/reset/toggleTOC calls
 - **Responsive design** (4 tests) — 768px/480px breakpoints, clamp(), min()
 - **Error handling** (4 tests) — Error containers, retry button, showError function
@@ -153,18 +153,18 @@ Structural and functional validation for the MARKER Markdown Viewer & Renderer (
 - **All HTML tools have back links** (14 tests) — Every tool in HTML Files/ has index.html link and back-link class
 - **Index.html integration** (4 tests) — MARKER link, card title, description, live badge in index.html
 
-## `jason.test.js` — 99 tests
+## `jason.test.js` — 101 tests
 
 Structural and functional validation for the JASON JSON Explorer (`JASON.html`):
 
-- **File existence** (3 tests) — Source and docs copies exist and are identical
+- **File existence** (1 test) — Source file exists in `HTML Files/`
 - **HTML structure** (4 tests) — Title, DOCTYPE, lang, viewport
 - **No CDN dependencies** (5 tests) — React, Babel, marked.js, highlight.js absent; comment noting native JSON.parse
 - **Four-screen architecture** (6 tests) — Upload, loading, error, component-view screens; drop zone; JSON file acceptance
 - **JASON branding** (7 tests) — Title, subtitle, logo, brace elements, dot element, jason-glow variable and orange color
 - **Loading pipeline** (4 tests) — Read, parse, render steps with JSON-specific labels
 - **Unified dark theme** (11 tests) — All CSS variables match the site-wide color palette
-- **JSON-specific features** (11 tests) — Tree view, raw view, search input, breadcrumb, tree toggle, value type classes, node count, copy toast, view toggle buttons, expand/collapse buttons
+- **JSON-specific features** (10 tests) — Tree view, raw view, search input, breadcrumb, tree toggle, value type classes, node count, copy toast, view toggle buttons, expand/collapse buttons
 - **JavaScript engine** (13 tests) — JASON IIFE, deploy, reset, showScreen, renderTree, buildNode, syntaxHighlight, filterTree, JSON.parse, FileReader, clipboard API with fallback, public API
 - **Event wiring** (8 tests) — DOMContentLoaded, file input, drag events, JASON.deploy/reset calls, search input handler
 - **Responsive design** (4 tests) — 768px/480px breakpoints, clamp(), min()

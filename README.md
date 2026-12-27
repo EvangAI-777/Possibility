@@ -137,7 +137,7 @@ Planned extensions of the Possibility ecosystem — three desktop applications s
 
 ## Testing
 
-**806 tests** across Python and JavaScript, covering every layer of the project.
+**810 tests** across Python and JavaScript, covering every layer of the project.
 
 ### Quick Start
 
@@ -165,7 +165,7 @@ npm test
 
 [Full test inventory](tests/PYTHON_TESTS.md)
 
-### JavaScript Test Suite — 460 tests
+### JavaScript Test Suite — 464 tests
 
 13 test files covering all React components, HTML tools (MARKER, JASON), the shared Claude API client, and markdown documentation integrity.
 
