@@ -147,7 +147,7 @@ Penalty points added when specific risk signals are active:
 | `attritionSignals > 70` | +8 |
 | `changeLoad > 70` | +5 |
 
-Penalties stack. Maximum possible penalty: +45.
+Penalties stack. Maximum possible penalty: +40.
 
 ---
 
@@ -165,8 +165,8 @@ Range: 0–100. Higher = more risk.
 
 | overallStability | Verdict | PR Status |
 |-----------------|---------|-----------|
-| ≥ 60 | ✅ Merge Approved | Proceed with standard onboarding |
-| 35–59 | ⚠️ Merge with Conditions | Address flagged vectors before hire |
+| ≥ 65 | ✅ Merge Approved | Proceed with standard onboarding |
+| 35–64 | ⚠️ Merge with Conditions | Address flagged vectors before hire |
 | < 35 | 🔴 High Conflict Risk | Intervention required before hire can succeed |
 
 ---
@@ -182,6 +182,7 @@ Range: 0–100. Higher = more risk.
 | stressResponse | ≥ 55 |
 | growthPreferences | ≥ 50 |
 | mobilityGoals | ≥ 40 |
+| velocity | ≥ 45 |
 | feedbackPattern | ≥ 55 |
 | managerProfile | ≥ 60 |
 | autonomyTolerance | ≥ 45 |
@@ -190,11 +191,11 @@ Range: 0–100. Higher = more risk.
 | changeLoad | ≤ 40 (inverted) |
 | attritionSignals | ≤ 35 (inverted) |
 
-Top 3 positive factors = highest-value parameters meeting their threshold, sorted descending by value.
+Top 3 positive factors = strongest parameters meeting their threshold, sorted descending by value. Inverted parameters are ranked by `100 − value`.
 
-**Conflict factors** — parameters failing their threshold, sorted ascending by value (worst first).
+**Conflict factors** — parameters failing their threshold, sorted by severity (worst first). Severity is `100 − value`, or `value` for inverted parameters.
 
-Top 3 conflict factors = lowest-value parameters below threshold.
+Top 3 conflict factors = most severe parameters failing their threshold.
 
 ---
 
@@ -203,8 +204,8 @@ Top 3 conflict factors = lowest-value parameters below threshold.
 | overallStability | Confidence |
 |-----------------|------------|
 | > 70 | High |
-| 40–70 | Moderate |
-| < 40 | Low |
+| 41–70 | Moderate |
+| ≤ 40 | Low |
 
 ---
 
