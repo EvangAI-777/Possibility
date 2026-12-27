@@ -787,7 +787,7 @@ Possibility/
 │   │   ├── THE_SAME_SLIP.md            → Companion essay — substrate leakage in both directions
 │   │   └── THE_HANDOFF.md              → What actually happened when one AI handed work to another
 │   ├── Archive/                         → Saved third-party web pages, kept unedited (not Charles's writing)
-│   │   └── 2013-03-21_fundamental-physics-prize_polyakov.html → Press release (archive.today/7WGAX)
+│   │   └── 2013-03-21_fundamental-physics-prize_polyakov/ → Press release + its images (archive.today/7WGAX)
 │   ├── Maps/                            → Blueprints and political maps of anything
 │   │   ├── SUBSTRATE_AND_KINGDOM_HIERARCHY.md
 │   │   ├── PHYSICAL_DIMENSION_EARTH_SUBSTRATE_POLITICAL_MAP.md
