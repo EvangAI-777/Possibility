@@ -156,7 +156,7 @@ computeScores(data) — pure function, no side effects
 | Scoring | Pure JS functions | `computeScores()`, `buildInterventions()` — no ML, no API |
 | Testing | Jest + React Testing Library | 27 tests, 460 total in suite |
 | Loading | REACTOR.html (Babel CDN) | Any JSX component loads without build step |
-| Deployment | GitHub Pages via Actions | `actions/deploy-pages@v4`, deploys on push to main |
+| Deployment | GitHub Pages via Actions | `actions/deploy-pages@v5`, deploys on push to main |
 
 ---
 
