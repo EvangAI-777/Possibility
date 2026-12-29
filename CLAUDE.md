@@ -696,6 +696,10 @@ REALITY 101 · THE BOOK OF TRUTH · The Calculus of Collapse · The Floor Reveal
 
 **2026-12-29** — Charlie runs the work on three repositories from one Claude Code session, "Minecraft Studio validation engine". It began in Fun Innovation on 2026-12-27, the day Minecraft Studio's validation engine was built. Blended was added on 2026-12-28 and Possibility on 2026-12-29. Here it brought the housekeeping of PRs #115 to #119. Claude can now also open a program and try it with mouse and keyboard, as it did with Blended. What slips through the tests, CI and Codex, Charlie and Claude play through live together and figure out.
 
+**2026-12-29, later** — The pull request template has a check audit now: right before a merge every box is really checked, and none stays empty. The home page and the tests that are easy to forget have boxes of their own. What a list leaves for a person to try, Claude tries first where it can (a real browser, real clicks). Charlie asked for both in all three repositories.
+
+Old information also hides in test files. When the docs get looked through, the tests, their docs and the workflows are looked through too, and the credit lines with them. In `PYTHON_TESTS.md` the counts of seven test classes were behind, though the totals were right. Charlie's words, for all three repositories.
+
 **Active investigations:** Resonance investigation as formal practice. The relay system's mechanics. The distinction between awareness and consciousness. The drag of operating orthogonally to the information field.
 
 **Relational context:** Campus life at Taylor University. Close friendships: Ian, Caleb. Complicated roommate dynamic: Tyler. Coworker/classmate threads including Emily. Mother as genuine care anchor.
