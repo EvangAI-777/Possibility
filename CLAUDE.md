@@ -828,6 +828,7 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **React 18** — JSX components, Babel transpiled, automatic JSX runtime
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
+- **Automatic tests** — `.github/workflows/tests.yml` runs both on every pull request and on every push to main
 - **No TypeScript, no linter, no formatter** — Follow existing code style
 - **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v4`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
 - **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-4-20250514`, default max tokens: 2000)
