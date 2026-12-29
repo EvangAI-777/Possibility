@@ -756,7 +756,7 @@ Possibility/
 │   ├── test_agent_configs.py        → 42 tests
 │   └── PYTHON_TESTS.md              → Python test suite documentation
 ├── js_tests/                        → JavaScript test suite (Jest)
-│   ├── [13 test files]              → 464 tests
+│   ├── [14 test files]              → 467 tests
 │   └── JAVASCRIPT_TESTS.md          → JavaScript test suite documentation
 ├── HTML Files/                      → Standalone HTML tools
 │   ├── meta_debug.html              → AI performance debug tool
