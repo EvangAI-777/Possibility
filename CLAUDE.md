@@ -877,6 +877,7 @@ This is not optional. This is the standard. The PR template (`.github/PULL_REQUE
 - Don't modify Auto AI JSON structure without running `test:py` (`test_agent_configs.py` validates schema)
 - Don't re-add flags or patterns that were previously removed for causing problems
 - Don't bundle unrelated changes — one subsystem per PR
+- Don't work around a blocked site. When the cloud network refuses one, that step stops, Charlie gets a request card, and once Charlie allows it the step runs again from the start with the real site. No mirrors, copies or "it goes on without it", also right after a compaction
 
 ---
 
