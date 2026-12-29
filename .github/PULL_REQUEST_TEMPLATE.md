@@ -3,6 +3,40 @@
 
 ## Test plan
 
+<!-- Tick what was really done. Take out what this PR doesn't need, and say what wasn't checked. -->
+
+- [ ] `npm run test:all` (how many tests, Python and JavaScript?)
+- [ ] New tests fail on the old code, and nothing was skipped without a reason
+
+**The home page** (`index.html`, "Not touched" if it wasn't)
+
+- [ ] Opened in a browser, wide and narrow: no errors in the console, and the shared colors
+- [ ] Every card and link clicked, and every page in `HTML Files/` that should be on it is
+- [ ] What it says about each project is still true
+
+**The ones that are easy to forget**
+
+- [ ] The HTML tools this touches, opened and used with mouse and keyboard, not only in jsdom
+- [ ] What the site leaves out: nothing on a deployed page points to a folder that `deploy-pages.yml` removes
+- [ ] Both copies of the Claude API call (`callClaude.js` and `REACTOR.html`) changed together
+- [ ] Auto AI: the JSON files are valid, and the `.md` files they name exist
+- [ ] Python files started from the command line, with wrong input too
+- [ ] Test counts match in `README.md`, `CLAUDE.md`, `PYTHON_TESTS.md` and `JAVASCRIPT_TESTS.md`
+- [ ] Every member for every kind of issue: all pages, agents or components of that kind were checked, not only the one that came up
+- [ ] Refused sites: none, or allowed by Charlie and the step run again from the start
+
+## Check audit
+
+<!-- The very last step before merging, on the newest commit. Read this description from GitHub again and go through every box in it. -->
+
+- [ ] Every test above was really run on the newest commit, or run again if something changed since, and its result is written next to it
+- [ ] Every test this PR needs is in the list, the home page and the ones that are easy to forget included
+- [ ] Nothing was skipped, or it says what and why
+- [ ] What wasn't tested is said, and Charlie knows
+- [ ] CI is green and Codex is clean on the newest commit
+- [ ] No box is left empty: `gh api repos/EvangAI-777/possibility/pulls/<number> --jq .body | grep -E '^ *- \[ \]'` finds nothing
+
+After merging: the Pages deploy is through, and the live home page opens.
 
 ---
 
