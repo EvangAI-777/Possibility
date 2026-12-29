@@ -150,8 +150,8 @@ describe('Consciousness Decoder', () => {
 
     const call = global.fetch.mock.calls[0];
     const body = JSON.parse(call[1].body);
-    expect(body.model).toBe('claude-sonnet-4-20250514');
-    expect(body.max_tokens).toBe(2000);
+    expect(body.model).toBe('claude-sonnet-5-6');
+    expect(body.max_tokens).toBe(6000);
     expect(body.system).toBeDefined();
     expect(body.messages).toBeDefined();
     expect(Array.isArray(body.messages)).toBe(true);

@@ -35,7 +35,7 @@ Tests for the Resonance Engine extracted from `meta_debug.html`:
 Tests for the shared Claude API client (`callClaude.js`):
 
 - Correct API endpoint, method, Content-Type header, model
-- Default and custom maxTokens (2000 default, 3000 for Oracle)
+- Default and custom maxTokens (2000 default, 3000 for Oracle, each plus 4000 for thinking)
 - Conversation history prepended to messages, empty history by default
 - System prompt and user message pass-through
 - Response text extraction from content blocks, empty string fallback
@@ -73,7 +73,7 @@ React component tests for the Consciousness Decoder (API calls via shared `callC
 - Channel name validation (alerts on empty, no alert when provided)
 - Stage transition to engaging after API call
 - First decoder response displays
-- API call structure: correct endpoint, model (`claude-sonnet-4-20250514`), max_tokens, system prompt, messages array
+- API call structure: correct endpoint, model (`claude-sonnet-5-6`), max_tokens, system prompt, messages array
 - Engaging stage: return to beacon button, message input, send button disabled when empty
 - Return to beacon resets to initial state
 
