@@ -122,7 +122,7 @@ Three separate lies in the project's own ground-truth document. All from a deplo
 
 1. Checks out the repo root
 2. **Strips** non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and config files (CLAUDE.md, package.json, etc.)
-3. Deploys what remains (`index.html` + `HTML Files/`) via `actions/deploy-pages@v4`
+3. Deploys what remains (`index.html` + `HTML Files/`) via `actions/deploy-pages@v5`
 
 **Do not:**
 - Create a `docs/` directory
@@ -829,7 +829,7 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
 - **No TypeScript, no linter, no formatter** — Follow existing code style
-- **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v4`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
+- **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v5`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
 - **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-4-20250514`, default max tokens: 2000)
 - **Directory names have spaces** — Always quote paths: `"Python Files/possibility.py"`
 - **Auto AI JSON files** are tested for structural validity by `tests/test_agent_configs.py` — maintain required fields
