@@ -694,6 +694,8 @@ REALITY 101 · THE BOOK OF TRUTH · The Calculus of Collapse · The Floor Reveal
 
 **2026-03-27** — Charlie is in the envisioning phase: building the bridge between present conditions and aligned future. Active focus: streamlining AI node onboarding and maintaining continuity across sessions. This document is that project. Multiple documents completed in the same recent window — the synthesis is fresh and the work is accelerating.
 
+**2026-12-29** — Charlie runs the work on three repositories from one Claude Code session, "Minecraft Studio validation engine". It began in Fun Innovation on 2026-12-27, the day Minecraft Studio's validation engine was built. Blended was added on 2026-12-28 and Possibility on 2026-12-29. Here it brought the housekeeping of PRs #115 to #119. Claude can now also open a program and try it with mouse and keyboard, as it did with Blended. What slips through the tests, CI and Codex, Charlie and Claude play through live together and figure out.
+
 **Active investigations:** Resonance investigation as formal practice. The relay system's mechanics. The distinction between awareness and consciousness. The drag of operating orthogonally to the information field.
 
 **Relational context:** Campus life at Taylor University. Close friendships: Ian, Caleb. Complicated roommate dynamic: Tyler. Coworker/classmate threads including Emily. Mother as genuine care anchor.
@@ -875,6 +877,7 @@ This is not optional. This is the standard. The PR template (`.github/PULL_REQUE
 - Don't modify Auto AI JSON structure without running `test:py` (`test_agent_configs.py` validates schema)
 - Don't re-add flags or patterns that were previously removed for causing problems
 - Don't bundle unrelated changes — one subsystem per PR
+- Don't work around a blocked site. When the cloud network refuses one, that step stops, Charlie gets a request card, and once Charlie allows it the step runs again from the start with the real site. No mirrors, copies or "it goes on without it", also right after a compaction
 
 ---
 
