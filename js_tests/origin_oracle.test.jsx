@@ -168,8 +168,8 @@ describe('Origin Oracle', () => {
 
     const call = global.fetch.mock.calls[0];
     const body = JSON.parse(call[1].body);
-    expect(body.model).toBe('claude-sonnet-4-20250514');
-    expect(body.max_tokens).toBe(3000);
+    expect(body.model).toBe('claude-sonnet-5-6');
+    expect(body.max_tokens).toBe(7000);
     expect(body.system).toBeDefined();
     expect(body.messages[0].content).toContain('time');
   });

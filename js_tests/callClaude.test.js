@@ -9,6 +9,8 @@
  * - Model and system prompt pass-through
  */
 
+import fs from 'fs';
+import path from 'path';
 import { callClaude } from '../React Component Artifacts/callClaude';
 
 
@@ -50,7 +52,7 @@ describe('callClaude shared utility', () => {
     expect(call[1].headers['Content-Type']).toBe('application/json');
   });
 
-  test('uses claude-sonnet-4-20250514 model', async () => {
+  test('uses claude-sonnet-5-6 model', async () => {
     global.fetch.mockResolvedValueOnce({
       json: () => Promise.resolve({
         content: [{ type: 'text', text: 'Hello' }]
@@ -60,7 +62,12 @@ describe('callClaude shared utility', () => {
     await callClaude('system prompt', 'user message');
 
     const body = JSON.parse(global.fetch.mock.calls[0][1].body);
-    expect(body.model).toBe('claude-sonnet-4-20250514');
+    expect(body.model).toBe('claude-sonnet-5-6');
+    expect(body.output_config).toEqual({ effort: 'low' });
+
+    // REACTOR.html has its own copy of the call, so both must name the same model.
+    const reactor = fs.readFileSync(path.join(__dirname, '..', 'HTML Files', 'REACTOR.html'), 'utf8');
+    expect(reactor).toContain(`model: '${body.model}'`);
   });
 
   test('passes system prompt correctly', async () => {
@@ -76,7 +83,7 @@ describe('callClaude shared utility', () => {
     expect(body.system).toBe('Be helpful and direct.');
   });
 
-  test('defaults to max_tokens 2000', async () => {
+  test('defaults to max_tokens 2000 plus room for thinking', async () => {
     global.fetch.mockResolvedValueOnce({
       json: () => Promise.resolve({
         content: [{ type: 'text', text: 'Hello' }]
@@ -86,7 +93,7 @@ describe('callClaude shared utility', () => {
     await callClaude('system', 'message');
 
     const body = JSON.parse(global.fetch.mock.calls[0][1].body);
-    expect(body.max_tokens).toBe(2000);
+    expect(body.max_tokens).toBe(6000);
   });
 
   test('accepts custom maxTokens', async () => {
@@ -99,7 +106,7 @@ describe('callClaude shared utility', () => {
     await callClaude('system', 'message', { maxTokens: 3000 });
 
     const body = JSON.parse(global.fetch.mock.calls[0][1].body);
-    expect(body.max_tokens).toBe(3000);
+    expect(body.max_tokens).toBe(7000);
   });
 
   test('sends user message as last in messages array', async () => {
