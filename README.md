@@ -157,7 +157,7 @@ npm test
 ### Prerequisites
 
 - **Python 3.x** with `pytest` (`pip install pytest`)
-- **Node.js 22.18+ or 24.11+** with npm — run `npm install` to set up JS dependencies
+- **Node.js 24** (24.11 or newer) with npm — run `npm install` to set up JS dependencies
 
 ### Python Test Suite — 346 tests
 
