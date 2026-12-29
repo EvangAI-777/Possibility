@@ -17,8 +17,8 @@ npm install react lucide-react
 
 Shared Claude API client used by the Consciousness Decoder and Origin Oracle. Handles fetch, message assembly, and response text extraction in one place.
 
-- **Model:** `claude-sonnet-4-20250514`
-- **Default max tokens:** 2000 (configurable per call)
+- **Model:** `claude-sonnet-5-6`, at low effort
+- **Default max tokens:** 2000 (configurable per call), plus 4000 for the model's thinking
 - **Supports:** Conversation history, custom system prompts
 
 ## `FREEME.md`

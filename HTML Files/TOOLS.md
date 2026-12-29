@@ -107,7 +107,7 @@ Open in any browser. No build step. No CLI. Just upload a `.jsx` file.
 4. The component renders full-viewport with a floating "Load Another" button
 
 **Features:**
-- In-browser JSX transpilation via Babel Standalone
+- In-browser JSX transpilation via Babel Standalone 8 (pinned to that major version, with the classic JSX runtime: the default one adds an `import`, which breaks components here)
 - Automatic module shimming — resolves `react`, `lucide-react`, and `callClaude` imports
 - Real Lucide SVG icons via Proxy-based dynamic resolution (any icon name works)
 - callClaude API integration with browser-side API key prompt

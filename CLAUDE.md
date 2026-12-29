@@ -756,7 +756,7 @@ Possibility/
 │   ├── test_agent_configs.py        → 42 tests
 │   └── PYTHON_TESTS.md              → Python test suite documentation
 ├── js_tests/                        → JavaScript test suite (Jest)
-│   ├── [13 test files]              → 464 tests
+│   ├── [14 test files]              → 467 tests
 │   └── JAVASCRIPT_TESTS.md          → JavaScript test suite documentation
 ├── HTML Files/                      → Standalone HTML tools
 │   ├── meta_debug.html              → AI performance debug tool
@@ -828,9 +828,10 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **React 18** — JSX components, Babel transpiled, automatic JSX runtime
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
+- **Automatic tests** — `.github/workflows/tests.yml` runs both on every pull request and on every push to main
 - **No TypeScript, no linter, no formatter** — Follow existing code style
 - **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v5`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
-- **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-4-20250514`, default max tokens: 2000)
+- **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-5-6` at low effort, default max tokens: 2000 plus 4000 for thinking). REACTOR.html has its own copy of the call: change both together
 - **Directory names have spaces** — Always quote paths: `"Python Files/possibility.py"`
 - **Auto AI JSON files** are tested for structural validity by `tests/test_agent_configs.py` — maintain required fields
 - **Markdown files** in Auto AI/ are companion docs referenced by JSON configs AND validated by `js_tests/markdown_docs.test.js` — do not delete or rename them
