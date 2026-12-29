@@ -25,6 +25,17 @@
 - [ ] Every member for every kind of issue: all pages, agents or components of that kind were checked, not only the one that came up
 - [ ] Refused sites: none, or allowed by Charlie and the step run again from the start
 
+## Check audit
+
+<!-- The very last step before merging, on the newest commit. Read this description from GitHub again and go through every box in it. -->
+
+- [ ] Every test above was really run on the newest commit, or run again if something changed since, and its result is written next to it
+- [ ] Every test this PR needs is in the list, the home page and the ones that are easy to forget included
+- [ ] Nothing was skipped, or it says what and why
+- [ ] What wasn't tested is said, and Charlie knows
+- [ ] CI is green and Codex is clean on the newest commit
+- [ ] No box is left empty: `gh api repos/EvangAI-777/possibility/pulls/<number> --jq .body | grep -F -- '- [ ]'` finds nothing
+
 After merging: the Pages deploy is through, and the live home page opens.
 
 ---
