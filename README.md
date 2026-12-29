@@ -154,6 +154,8 @@ npm test
 # or: npx jest --verbose
 ```
 
+GitHub runs all of them too, on every pull request and on every push to main (`.github/workflows/tests.yml`).
+
 ### Prerequisites
 
 - **Python 3.x** with `pytest` (`pip install pytest`)
