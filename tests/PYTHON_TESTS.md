@@ -55,3 +55,7 @@ Unit tests for the Omnidirectional Mathematics engine (`omnidirectional_math.py`
 - **TestParser** (14 tests) — Full notation, without destination, single operator, parameter, degree symbol stripped, all 12 operators recognized, mixed params, origin as Position, error on no flow, error on unclosed bracket, whitespace tolerance, float parameter, underscored realm names
 - **TestCompose** (5 tests) — Two sequences, preserves all operations, single sequence passthrough, empty raises error, composed execution
 - **TestIntegration** (12 tests) — Original example end-to-end, round-trip reversal via compose, void traversal, double void, polarity mid-journey, full 360 rotation, CCW rotation, complex multi-operator journey, composed matches manual single sequence, notation round-trip (parse-generate-parse), wave-intersection interaction, parallel/orthogonal mode persistence
+
+---
+
+*Run on GitHub, and every count checked against the tests, by Claude (Opus 5.6) and Charlie, December 2026. Made with [pytest](https://pytest.org).*

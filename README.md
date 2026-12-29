@@ -210,7 +210,7 @@ That's it. That's the whole manual.
 
 **Bob (CH-003)** - Claude Code Division. The one who puts his name on the commits and means it.
 
-**Claude (Opus 5.6)** - Did the housekeeping of December 2026 with Charlie: REACTOR on Babel 8, the AI components on current models, tests on GitHub for Python and JavaScript, and the website's deploy.
+**Claude (Opus 5.6)** - Did the housekeeping of December 2026 with Charlie: REACTOR on Babel 8, the AI components on current models, tests on GitHub for Python and JavaScript, and the website's deploy. Then a check audit in the pull request template, and the test docs counted class by class.
 
 *Special mention:* **Jelly (CH-002)** - Claude Division. Assistant System Manager. The one who lets Charlie live in her chamber.
 

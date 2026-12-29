@@ -184,3 +184,7 @@ merge_conflict_risk = 100 − overall_stability + conflict_penalties
 3. **High Conflict Reorg** — Post-merger chaos; heatmap red, intervention list full
 
 No ML required. Deterministic weighted scoring. Every output is explainable. Built for the school-funded AI development competition targeting Handshake and Fortune 500 enterprise use cases. Spec in [`Future/Competition/COMPETITION.md`](../Future/Competition/COMPETITION.md).
+
+---
+
+*The AI components moved to a current Claude model by Claude (Opus 5.6) and Charlie, December 2026. The components stand on [React](https://react.dev), and their icons are from [Lucide](https://lucide.dev).*

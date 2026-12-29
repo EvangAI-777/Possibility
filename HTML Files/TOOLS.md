@@ -201,3 +201,7 @@ Open in any browser. No backend. React 18 + Babel Standalone loaded from CDN.
 - All CSS inline via JS template literals (matches project color palette)
 - Mobile responsive (grid collapses at 600px)
 - No local dependencies, no API key required
+
+---
+
+*REACTOR and the Handshake Copilot moved to Babel 8 by Claude (Opus 5.6) and Charlie, December 2026. These tools stand on [React](https://react.dev), [Babel](https://babeljs.io), [marked](https://marked.js.org) and [highlight.js](https://highlightjs.org).*

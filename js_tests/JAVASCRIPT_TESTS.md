@@ -189,3 +189,7 @@ The Babel setup of the pages that turn JSX into JavaScript in the browser:
 
 - **Pinned Babel** (2 tests) — `REACTOR.html` and `handshake_copilot.html` ask for one major version of Babel, so a new one can't break them by itself
 - **Classic JSX runtime** (1 test) — REACTOR asks for it, because the default one adds an `import` that a plain script can't run
+
+---
+
+*Test tools updated, the REACTOR tests added and all of it run on GitHub by Claude (Opus 5.6) and Charlie, December 2026. Made with [Jest](https://jestjs.io), [Testing Library](https://testing-library.com) and [Babel](https://babeljs.io).*
