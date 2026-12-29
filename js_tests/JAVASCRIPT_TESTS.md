@@ -4,7 +4,7 @@
 
 ---
 
-**464 tests** across 13 test files. Run with `npx jest --verbose`.
+**467 tests** across 14 test files. Run with `npx jest --verbose`.
 
 **Infrastructure:** Jest + React Testing Library + Babel (configured in `package.json`). Lucide React icons are mocked via `js_tests/__mocks__/lucide-react.js`. React components that call the Claude API are tested with mocked `fetch`, verifying correct endpoint, model, tokens, and message structure without making real API calls.
 
@@ -182,3 +182,10 @@ React component tests for the Handshake Enterprise Copilot (competition demo):
 - **Results Screen** (6 tests) — All four score card labels (Candidate Fit, Team Floor, Org Alignment, Overall Stability), Merge Conflict Risk card, Intervention Pull Request panel, Adjust Inputs button, positive and conflict factor headings, Adjust Inputs returns to Org form
 - **Scenario Presets** (5 tests) — Great Candidate Weak Floor loads Results directly, Average Candidate Strong Floor loads Results directly, High Conflict Reorg loads Results directly, High Conflict Reorg shows High Conflict Risk verdict, Strong Floor preset shows better outcome than reorg preset
 - **Start Over** (1 test) — Start Over button returns to landing
+
+## `reactor.test.js` — 3 tests
+
+The Babel setup of the pages that turn JSX into JavaScript in the browser:
+
+- **Pinned Babel** (2 tests) — `REACTOR.html` and `handshake_copilot.html` ask for one major version of Babel, so a new one can't break them by itself
+- **Classic JSX runtime** (1 test) — REACTOR asks for it, because the default one adds an `import` that a plain script can't run
