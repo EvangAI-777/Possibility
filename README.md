@@ -159,7 +159,7 @@ GitHub runs all of them too, on every pull request and on every push to main (`.
 ### Prerequisites
 
 - **Python 3.x** with `pytest` (`pip install pytest`)
-- **Node.js 18+** with npm — run `npm install` to set up JS dependencies
+- **Node.js 24** (24.11 or newer) with npm — run `npm install` to set up JS dependencies
 
 ### Python Test Suite — 346 tests
 
