@@ -39,7 +39,7 @@ def broken_links(page):
 def script_errors(chrome, page, profile):
     result = subprocess.run(
         [chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
-         "--disable-component-update", "--disable-background-networking", f"--user-data-dir={profile}",
+         f"--user-data-dir={profile}",
          "--enable-logging=stderr", "--virtual-time-budget=10000", "--dump-dom", page.as_uri()],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
     errors = re.findall(r'CONSOLE.*?"(Uncaught.*)', result.stderr)
