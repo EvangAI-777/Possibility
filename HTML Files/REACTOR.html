@@ -6,11 +6,31 @@
   <title>REACTOR — React Component Artifact Deployment Loader</title>
 
   <!-- ── CDN Dependencies ──────────────────────────────────────────────── -->
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone@8/babel.min.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin data-needs="React.createElement"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin data-needs="ReactDOM.createRoot"></script>
+  <script src="https://unpkg.com/@babel/standalone@8/babel.min.js" data-needs="Babel.transform"></script>
+  <script src="https://cdn.tailwindcss.com" data-needs="tailwind" data-optional></script>
+  <script src="https://unpkg.com/lucide@latest" data-needs="lucide.icons" data-optional></script>
+  <script>
+    // A library that didn't arrive from the web is fetched once more. If it's still missing, the page says which one
+    async function loadMissing() {
+      const there = (path) => path.split('.').reduce((from, name) => from && from[name], window);
+      for (const tag of document.querySelectorAll('script[data-needs]')) {
+        const needs = tag.dataset.needs;
+        if (there(needs)) continue;
+        await new Promise((done) => {
+          const again = document.createElement('script');
+          again.src = tag.src;
+          if (tag.crossOrigin) again.crossOrigin = tag.crossOrigin;
+          again.onload = again.onerror = done;
+          document.head.append(again);
+        });
+        if (!there(needs) && !('optional' in tag.dataset)) {
+          throw new Error(`${needs.split('.')[0]} didn't load from ${new URL(tag.src).host}. Check the internet connection, then load the page again.`);
+        }
+      }
+    }
+  </script>
 
   <style>
     :root {
@@ -525,7 +545,7 @@
             props = props || {};
             const { size = 24, color = 'currentColor', strokeWidth = 2, className = '', ...rest } = props;
             const kebab = toKebab(name);
-            const icons = lucide.icons || {};
+            const icons = (typeof lucide !== 'undefined' && lucide.icons) || {};
             const iconData = icons[name] || icons[kebab]; // BookOpen now, book-open in older versions
 
             if (!iconData) {
@@ -731,6 +751,8 @@
         resetSteps();
 
         try {
+          await loadMissing();
+
           // Step 1: Read file
           setStep('step-read', 'active', `Reading ${file.name}...`);
           const sourceCode = await readFile(file);

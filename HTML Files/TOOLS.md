@@ -79,7 +79,7 @@ A self-contained interactive HTML artifact mapping the fundamental meaning block
 
 Compound Interest Explainer — an interactive calculator that visualizes the power of compound vs. simple interest over time.
 
-Open in any browser. No backend. Chart.js loaded from CDN.
+Open in any browser. No backend. Chart.js loaded from CDN. A library that doesn't arrive is fetched once more, and the page says which one it is when it stays away.
 
 **How it works:**
 1. Set your starting amount, annual rate, and time horizon using **sliders or by typing values directly**
@@ -112,6 +112,7 @@ Open in any browser. No build step. No CLI. Just upload a `.jsx` file.
 - Real Lucide SVG icons via Proxy-based dynamic resolution (any icon name works)
 - callClaude API integration with browser-side API key prompt
 - Tailwind CSS loaded from CDN for component styling
+- A library that doesn't arrive is fetched once more, and the page says which one it is when it stays away. Tailwind and Lucide are optional: without them a component has no styling, or dots for icons
 - React error boundary with friendly error display
 - Drag-and-drop file upload with visual feedback
 - Single HTML file, works from `file://` protocol (no server needed)
@@ -122,7 +123,7 @@ Open in any browser. No build step. No CLI. Just upload a `.jsx` file.
 
 MARKER — Markdown Viewer & Renderer. Upload any `.md` file and view it beautifully rendered with syntax highlighting, a table of contents, and copy-to-clipboard code blocks.
 
-Open in any browser. No backend. marked.js and highlight.js loaded from CDN.
+Open in any browser. No backend. marked.js and highlight.js loaded from CDN. A library that doesn't arrive is fetched once more, and the page says which one it is when it stays away. highlight.js is optional.
 
 **How it works:**
 1. Open MARKER.html in a browser
@@ -171,7 +172,7 @@ Open in any browser. No backend. No CDN dependencies — `JSON.parse()` is nativ
 
 Handshake Enterprise Copilot — hiring decisions as version-control consequence modeling. Competition demo (v0.1).
 
-Open in any browser. No backend. React 18 + Babel Standalone loaded from CDN.
+Open in any browser. No backend. React 18 + Babel Standalone loaded from CDN. A library that doesn't arrive is fetched once more, and the page says which one it is when it stays away.
 
 **How it works:**
 1. Open the page — choose a preset scenario or click "Run a Simulation"

@@ -152,7 +152,27 @@
 
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" data-needs="Chart"></script>
+  <script>
+    // A library that didn't arrive from the web is fetched once more. If it's still missing, the page says which one
+    async function loadMissing() {
+      const there = (path) => path.split('.').reduce((from, name) => from && from[name], window);
+      for (const tag of document.querySelectorAll('script[data-needs]')) {
+        const needs = tag.dataset.needs;
+        if (there(needs)) continue;
+        await new Promise((done) => {
+          const again = document.createElement('script');
+          again.src = tag.src;
+          if (tag.crossOrigin) again.crossOrigin = tag.crossOrigin;
+          again.onload = again.onerror = done;
+          document.head.append(again);
+        });
+        if (!there(needs) && !('optional' in tag.dataset)) {
+          throw new Error(`${needs.split('.')[0]} didn't load from ${new URL(tag.src).host}. Check the internet connection, then load the page again.`);
+        }
+      }
+    }
+  </script>
   <script>
   const fmt = (n) => '$' + Math.round(n).toLocaleString();
 
@@ -224,7 +244,7 @@
       chart.data.datasets[0].data = filteredComp;
       chart.data.datasets[1].data = filteredSimple;
       chart.update();
-    } else {
+    } else if (window.Chart) {
       chart = new Chart(document.getElementById('ciChart'), {
         type: 'line',
         data: {
@@ -278,6 +298,11 @@
   }
 
   update();
+  loadMissing().then(() => { if (!chart) update(); }).catch((error) => {
+    const canvas = document.getElementById('ciChart');
+    canvas.hidden = true;
+    canvas.insertAdjacentText('afterend', error.message);
+  });
   </script>
 </body>
 </html>

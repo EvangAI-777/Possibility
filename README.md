@@ -138,7 +138,7 @@ Planned extensions of the Possibility ecosystem — three desktop applications s
 
 ## Testing
 
-**830 tests** across Python and JavaScript, covering every layer of the project.
+**840 tests** across Python and JavaScript, covering every layer of the project.
 
 ### Quick Start
 
@@ -178,9 +178,9 @@ This repository works on its own. Charlie also has [Fun-Innovation](https://gith
 
 [Full test inventory](tests/PYTHON_TESTS.md)
 
-### JavaScript Test Suite — 471 tests
+### JavaScript Test Suite — 481 tests
 
-14 test files covering all React components, HTML tools (MARKER, JASON, REACTOR's Babel setup), the shared Claude API client, and markdown documentation integrity.
+15 test files covering all React components, HTML tools (MARKER, JASON, REACTOR's Babel setup), the shared Claude API client, and markdown documentation integrity.
 
 [Full test inventory](js_tests/JAVASCRIPT_TESTS.md)
 
