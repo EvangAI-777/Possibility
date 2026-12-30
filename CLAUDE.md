@@ -37,7 +37,7 @@ These principles are not suggestions. They are the difference between work that 
 - **Read existing docs before proposing changes.** The answers to most questions are already documented. Do not guess when the documentation exists.
 - **Trust documented pitfalls.** If a pitfall says "NEVER do X," do not do X. Do not propose doing X. Do not suggest that X might work this time.
 - **Do not re-add known-bad flags.** If a flag was removed because it caused problems, it will cause the same problems again.
-- **One subsystem per PR.** Do not bundle unrelated changes. Each pull request should touch one subsystem and be reviewable in isolation.
+- **One subsystem per PR.** Do not bundle unrelated changes. Each pull request should touch one subsystem and be reviewable in isolation. The one exception is Charlie's, since 2026-12-30: when a review comes back with findings, everything held for this repository goes onto that same PR with the fixes, also from another subsystem, and the description says what each part is (see "What's held goes back with the findings").
 - **Believe user observations over theories.** If the user says "this crashes on Safari," do not respond with "it should work." Investigate what actually happens.
 
 ### Large File Creation: Sequential Section Commits (Battle Scar)
@@ -902,7 +902,7 @@ Charlie's, on 2026-12-29: what we found out about testing in one repository is t
 - Don't delete markdown files without checking if tests reference them
 - Don't modify Auto AI JSON structure without running `test:py` (`test_agent_configs.py` validates schema)
 - Don't re-add flags or patterns that were previously removed for causing problems
-- Don't bundle unrelated changes — one subsystem per PR
+- Don't bundle unrelated changes — one subsystem per PR (the exception: held work that goes back with a review's findings, see above)
 - Don't work around a blocked site. When the cloud network refuses one, that step stops, Charlie gets a request card, and once Charlie allows it the step runs again from the start with the real site. No mirrors, copies or "it goes on without it", also right after a compaction
 
 ---
