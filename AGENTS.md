@@ -30,7 +30,8 @@ Check these first. Most of them come from something that really went wrong here 
 10. **One subsystem per PR.** The one exception is held work that goes back with a review's findings.
 11. **Accuracy.** A claim in a doc, comment, commit or PR that the diff or the record contradicts is a finding.
 12. **Private things.** No keys, email addresses or other private information, anywhere. The pages ask for an API key and never bring one along.
-13. **The closing line** *Written, committed, pushed. First try.* is at the end of every commit message and PR.
+13. **Workflows.** Actions and tests run on Node.js 24, and permissions are as small as they can be.
+14. **The closing line** *Written, committed, pushed. First try.* is at the end of every commit message and PR.
 
 ### Not a finding
 
