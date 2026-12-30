@@ -17,6 +17,7 @@
 **The ones that are easy to forget**
 
 - [ ] The HTML tools this touches, opened and used with mouse and keyboard, not only in jsdom
+- [ ] The pictures were looked at by eye, next to the page as it was before
 - [ ] What the site leaves out: nothing on a deployed page points to a folder that `deploy-pages.yml` removes
 - [ ] Both copies of the Claude API call (`callClaude.js` and `REACTOR.html`) changed together
 - [ ] Auto AI: the JSON files are valid, and the `.md` files they name exist
@@ -35,6 +36,7 @@
 - [ ] What wasn't tested is said, and Charlie knows
 - [ ] Docs, credit lines and Claude's memory say what is true now, and the test files, their comments and counts were looked through for old information
 - [ ] Nothing found on the way is only in the chat: every list, test and table is up to date, and what waits on the side branch is written down here or goes into the next PR
+- [ ] Codex's findings, if there were any: each one checked in the code and answered, and the fixes and everything held for this repository are on this PR
 - [ ] This template still lists every kind of test we do; what's new got a line
 - [ ] CI is green and Codex is clean on the newest commit
 - [ ] No box is left empty: `gh api repos/EvangAI-777/possibility/pulls/<number> --jq .body | grep -E '^ *- \[ \]'` finds nothing
