@@ -108,6 +108,19 @@ Context compaction hit mid-session. The AI resumed from a summary, completed the
 3. **Check the todo list** if one was in use. It tracks what's done and what's pending.
 4. **Do not trust your summary of prior work.** Verify against the plan. Summaries compress away critical details — that's literally how the `index.html` step got lost.
 
+### Save First, Then Pause (Battle Scar)
+
+> **When Charlie says pause, or a session is running low: commit and push everything first. Then one short line, then stop.**
+
+This happened on 2026-12-29, in the session that runs all three repositories. Charlie said to pause and not do anything. Claude left 12 changed files in Fun-Innovation uncommitted, answered with a long report, and kept answering automatic messages until the session was cut off, about 30 minutes before its reset.
+
+Charlie put it right: kept the screenshots, made a report with Google's Gemini, and came back the minute the limit reset with the steps in the right order. All 12 files were still there and were saved first. When Claude then wrote it up as a joke, Charlie had it rewritten until it was true.
+
+**Rules:**
+1. **"Don't do anything" means no new work.** Saving still comes first. The full steps are under "Pausing or running low: save first".
+2. **Tell it true.** When a mistake cost Charlie something, say plainly what happened, with times and counts from the log, and without jokes.
+3. **Good work doesn't get lost.** Charlie keeps coming back and making it right. Meet that with work that's saved.
+
 ### Deployment Pipeline Awareness (Battle Scar)
 
 > **Before assuming where deployed files live, CHECK the actual deployment pipeline. Read `.github/workflows/`.**
