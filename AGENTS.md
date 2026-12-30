@@ -36,7 +36,7 @@ Check these first. Most of them come from something that really went wrong here 
 14. **The closing line** *Written, committed, pushed. First try.* is the last line of every commit message and PR. When there's a session link, the line goes below it; a PR that a person opens has none. A few commits of December 2026 have it above the link; they stay, because pushed history isn't rewritten here.
 15. **This repository works alone.** A test, workflow or release that reads or waits for another repository of Charlie's is a finding.
 16. **Releases.** `release.yml` stops when the tag and the version in `package.json` differ, tries the zip before it publishes it, and leaves the title and text on a release as they are.
-17. **Versions and test counts.** `tests/versions.py` knows every place. A new place that isn't in its list is a finding.
+17. **Versions and test counts.** `tests/versions.py` knows every place, and opens every document to look for more. A new place that isn't in its list is a finding.
 
 ### Not a finding
 

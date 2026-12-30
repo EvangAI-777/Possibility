@@ -779,7 +779,7 @@ Possibility/
 │   ├── test_agent_configs.py        → 42 tests
 │   ├── test_codex_standard.py       → 2 tests
 │   ├── test_release.py              → 3 tests
-│   ├── test_versions.py             → 6 tests
+│   ├── test_versions.py             → 7 tests
 │   ├── versions.py                  → Checks and updates every version and test count (not part of the test counts)
 │   ├── try_release.py               → Tries the zip of a release (not part of the test counts)
 │   └── PYTHON_TESTS.md              → Python test suite documentation
@@ -1036,7 +1036,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **Who made it** | "Builders" in `README.md`, and the credit line of the folder's doc |
 
 - **Commits and PRs (6, 7):** one subsystem per PR, with the exception for held work, and the closing line at the end (see Commit & PR Signature). Codex starts by itself when a PR opens or gets a push.
-- **Versions (5.4):** `python3 tests/versions.py` checks all of them, and every test count. CI runs it. Charlie's, on 2026-12-30: every single one, nothing skipped.
+- **Versions (5.4):** `python3 tests/versions.py` checks all of them, and every test count. CI runs it. Charlie's, on 2026-12-30: every single one, nothing skipped. It opens every document, page, component and script of this repository, and a number that isn't in its list is a mistake, whether it's current or an old one that was left behind.
 - **After the merge (8.2):** the tests and the Pages deploy on `main`, and the live pages.
 - **A release (8.3):** `possibility.zip`, by `release.yml`. The steps are under Releases in "Current Tech Stack & Conventions".
 
