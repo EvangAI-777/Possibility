@@ -709,6 +709,8 @@ REALITY 101 · THE BOOK OF TRUTH · The Calculus of Collapse · The Floor Reveal
 
 **2026-12-29** — Charlie runs the work on three repositories from one Claude Code session, "Minecraft Studio validation engine". It began in Fun Innovation on 2026-12-27, the day Minecraft Studio's validation engine was built. Blended was added on 2026-12-28 and Possibility on 2026-12-29. Here it brought the housekeeping of PRs #115 to #119. Claude can now also open a program and try it with mouse and keyboard, as it did with Blended. What slips through the tests, CI and Codex, Charlie and Claude play through live together and figure out.
 
+**2026-12-30** — Every repository works on its own. One session looks after three of them, but they aren't folders of one repository: nothing here reads, needs or waits for another one, and its tests, workflows and pull requests stand by themselves. Charlie said it after Claude had added a check here that went red because of something in Blended. That check is gone.
+
 **2026-12-29, later** — The pull request template has a check audit now: right before a merge every box is really checked, and none stays empty. The home page and the tests that are easy to forget have boxes of their own. What a list leaves for a person to try, Claude tries first where it can (a real browser, real clicks). Charlie asked for both in all three repositories.
 
 Old information also hides in test files. When the docs get looked through, the tests, their docs and the workflows are looked through too, and the credit lines with them. In `PYTHON_TESTS.md` the counts of seven test classes were behind, though the totals were right. Charlie's words, for all three repositories.
@@ -773,7 +775,7 @@ Possibility/
 │   ├── test_congo.py                → 113 tests
 │   ├── test_omnidirectional_math.py → 130 tests
 │   ├── test_agent_configs.py        → 42 tests
-│   ├── test_codex_standard.py       → 3 tests
+│   ├── test_codex_standard.py       → 2 tests
 │   └── PYTHON_TESTS.md              → Python test suite documentation
 ├── js_tests/                        → JavaScript test suite (Jest)
 │   ├── [14 test files]              → 467 tests
@@ -850,7 +852,6 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
 - **Automatic tests** — `.github/workflows/tests.yml` runs both on every pull request and on every push to main
-- **The Codex Standard, compared** — `.github/workflows/codex-standard.yml` lays the copies in all three repositories next to each other, once a day and on demand. The tests only see this repository, so a forgotten one shows up here
 - **No TypeScript, no linter, no formatter** — Follow existing code style
 - **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v5`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
 - **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-5-6` at low effort, default max tokens: 2000 plus 4000 for thinking). REACTOR.html has its own copy of the call: change both together
@@ -1015,7 +1016,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **A plan** | Its own doc in `Future/` |
 | **A new kind of test, a rule, or how a PR goes** | This file and `.github/PULL_REQUEST_TEMPLATE.md` |
 | **What Codex should look for** | `AGENTS.md`, saying the same as this file. `CODEX.md` is its short map of the repository |
-| **The Codex Standard's shared part** | `CLAUDE.md` in Fun-Innovation, Blended and Possibility, in the same words, and the fingerprint in the check of each (`tests/test_codex_standard.py` here). `.github/workflows/codex-standard.yml` compares the three real copies on GitHub once a day, for all three |
+| **The Codex Standard's shared part** | `CLAUDE.md` in Fun-Innovation, Blended and Possibility, in the same words, and the fingerprint in the check of each (`tests/test_codex_standard.py` here) |
 | **A mistake worth learning from** | A battle scar in this file |
 | **Who made it** | "Builders" in `README.md`, and the credit line of the folder's doc |
 
