@@ -4,7 +4,7 @@
 
 ---
 
-**347 tests** across 5 test files. Run with `python -m pytest tests/ -v`.
+**348 tests** across 5 test files. Run with `python -m pytest tests/ -v`.
 
 ## `test_possibility.py` — 61 tests
 
@@ -56,9 +56,9 @@ Unit tests for the Omnidirectional Mathematics engine (`omnidirectional_math.py`
 - **TestCompose** (5 tests) — Two sequences, preserves all operations, single sequence passthrough, empty raises error, composed execution
 - **TestIntegration** (12 tests) — Original example end-to-end, round-trip reversal via compose, void traversal, double void, polarity mid-journey, full 360 rotation, CCW rotation, complex multi-operator journey, composed matches manual single sequence, notation round-trip (parse-generate-parse), wave-intersection interaction, parallel/orthogonal mode persistence
 
-## `test_codex_standard.py` — 1 test
+## `test_codex_standard.py` — 2 tests
 
-- **TestCodexStandard** (1 test) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended
+- **TestCodexStandard** (2 tests) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended. This repository's part, the box in the PR template and `AGENTS.md` are there
 
 ---
 

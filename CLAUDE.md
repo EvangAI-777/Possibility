@@ -773,7 +773,7 @@ Possibility/
 │   ├── test_congo.py                → 113 tests
 │   ├── test_omnidirectional_math.py → 130 tests
 │   ├── test_agent_configs.py        → 42 tests
-│   ├── test_codex_standard.py       → 1 test
+│   ├── test_codex_standard.py       → 2 tests
 │   └── PYTHON_TESTS.md              → Python test suite documentation
 ├── js_tests/                        → JavaScript test suite (Jest)
 │   ├── [14 test files]              → 467 tests
@@ -828,6 +828,7 @@ Possibility/
 │   ├── .gitkeep
 │   └── 2013-03-21_fundamental-physics-prize_polyakov/ → Press release + its images (archive.today/7WGAX)
 ├── CODEX.md                         → Codex operator brief (GPT-5.3-Codex)
+├── AGENTS.md                        → What Codex reads by itself: rules and review guidelines
 ├── FOR_ANTHROPIC.md                 → Case study — Claude Code vs. GPT-5.3-Codex in a real competition
 └── README.md                        → Project documentation
 ```
@@ -970,7 +971,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 
 ### 6. Commit and push
 
-- **6.1 One logical unit per commit, pushed immediately.** Never hold unpushed commits. The one thing that waits: while Codex reads, new work goes to the side branch.
+- **6.1 One logical unit per commit, pushed immediately.** Never hold unpushed commits. The one thing that waits: while Codex reads, new work goes to the side branch, and that is pushed, too.
 - **6.2 The message** says what changed and why. Write `build 57`, never `build #57`: GitHub turns `#57` into a link to PR 57. End with the attribution lines. No model identifiers.
 - **6.3 Commit before anything risky**, so there's a clean base to return to.
 
@@ -978,7 +979,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 
 - **7.1 Template.** Fill in the PR template. When later commits change what the PR does, rewrite the title and the description to match the final diff. Every claim in it is checked against the diff and the record before it's posted (1.4).
 - **7.2 The tests in it** cover every kind this PR needs, each with its result. "None" or "not touched" with the reason for a part that doesn't apply.
-- **7.3 Codex.** Check each finding against the code. Fix the real ones in the same PR, answer the rest with the traced reason. Reply on each thread with the commit, then resolve it. A PR is ready when Codex's latest review of the newest commit is clean, all threads are resolved, CI is green, and GitHub says it can be merged.
+- **7.3 Codex.** Check each finding against the code. Fix the real ones in the same PR, answer the rest with the traced reason. Reply on each thread with the commit, then resolve it. A PR is ready when Codex's latest review of the newest commit is clean, all threads are resolved, CI is green, and GitHub says it can be merged. Codex reads `AGENTS.md` by itself, not `CLAUDE.md`, so every repository has one, and what Codex should look for goes in there.
 
 ### 8. Merge, build and session end
 
@@ -1000,7 +1001,9 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **Tests added or removed** | `tests/PYTHON_TESTS.md` or `js_tests/JAVASCRIPT_TESTS.md`, class by class, and the counts in `README.md` and this file |
 | **A file or folder added, moved or removed** | "Directory Layout" in this file, `README.md`, and every link to it. The site leaves some folders out (`deploy-pages.yml`) |
 | **A plan** | Its own doc in `Future/` |
-| **A new kind of test, a rule, or how a PR goes** | This file, `.github/PULL_REQUEST_TEMPLATE.md`, and `CODEX.md` if Codex should know |
+| **A new kind of test, a rule, or how a PR goes** | This file and `.github/PULL_REQUEST_TEMPLATE.md` |
+| **What Codex should look for** | `AGENTS.md`, saying the same as this file. `CODEX.md` is its short map of the repository |
+| **The Codex Standard's shared part** | `CLAUDE.md` in Fun-Innovation, Blended and Possibility, in the same words, and the fingerprint in the check of each (`tests/test_codex_standard.py` here) |
 | **A mistake worth learning from** | A battle scar in this file |
 | **Who made it** | "Builders" in `README.md`, and the credit line of the folder's doc |
 

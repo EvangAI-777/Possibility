@@ -9,6 +9,8 @@
 This is the **lean, one-page operating brief** for Codex sessions.
 `CLAUDE.md` is still the full canonical deep context.
 
+`AGENTS.md` is the file Codex reads by itself: the rules, and what to look for in a review.
+
 Use this file to start fast, then consult `CLAUDE.md` for anything nuanced.
 
 ---
