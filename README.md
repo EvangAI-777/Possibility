@@ -138,7 +138,7 @@ Planned extensions of the Possibility ecosystem — three desktop applications s
 
 ## Testing
 
-**824 tests** across Python and JavaScript, covering every layer of the project.
+**830 tests** across Python and JavaScript, covering every layer of the project.
 
 ### Quick Start
 
@@ -172,13 +172,13 @@ This repository works on its own. Charlie also has [Fun-Innovation](https://gith
 - **Python 3.x** with `pytest` (`pip install pytest`)
 - **Node.js 24** (24.11 or newer) with npm — run `npm install` to set up JS dependencies
 
-### Python Test Suite — 357 tests
+### Python Test Suite — 359 tests
 
 7 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, Auto AI agent config validation, the Codex Standard in `CLAUDE.md`, the release step, and that every version and test count is the same everywhere.
 
 [Full test inventory](tests/PYTHON_TESTS.md)
 
-### JavaScript Test Suite — 467 tests
+### JavaScript Test Suite — 471 tests
 
 14 test files covering all React components, HTML tools (MARKER, JASON, REACTOR's Babel setup), the shared Claude API client, and markdown documentation integrity.
 

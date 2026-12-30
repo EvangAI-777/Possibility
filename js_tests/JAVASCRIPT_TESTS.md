@@ -4,7 +4,7 @@
 
 ---
 
-**467 tests** across 14 test files. Run with `npx jest --verbose`.
+**471 tests** across 14 test files. Run with `npx jest --verbose`.
 
 **Infrastructure:** Jest + React Testing Library + Babel (configured in `package.json`). Lucide React icons are mocked via `js_tests/__mocks__/lucide-react.js`. React components that call the Claude API are tested with mocked `fetch`, verifying correct endpoint, model, tokens, and message structure without making real API calls.
 
@@ -183,12 +183,13 @@ React component tests for the Handshake Enterprise Copilot (competition demo):
 - **Scenario Presets** (5 tests) — Great Candidate Weak Floor loads Results directly, Average Candidate Strong Floor loads Results directly, High Conflict Reorg loads Results directly, High Conflict Reorg shows High Conflict Risk verdict, Strong Floor preset shows better outcome than reorg preset
 - **Start Over** (1 test) — Start Over button returns to landing
 
-## `reactor.test.js` — 3 tests
+## `reactor.test.js` — 7 tests
 
 The Babel setup of the pages that turn JSX into JavaScript in the browser:
 
 - **Pinned Babel** (2 tests) — `REACTOR.html` and `handshake_copilot.html` ask for one major version of Babel, so a new one can't break them by itself
 - **Classic JSX runtime** (1 test) — REACTOR asks for it, because the default one adds an `import` that a plain script can't run
+- **Icons** (4 tests) — They're drawn from Lucide's file, whether it names one `BookOpen` or `book-open` and with or without the `svg` around its shapes, and one that Lucide doesn't have is a dot
 
 ---
 

@@ -4,8 +4,10 @@
     python3 tests/versions.py Possibility 1.2.0  gives something a new version, everywhere
     python3 tests/versions.py --counts           counts the tests and corrects the total and the count of each file
 
-The check fails when a place is behind, and when a version stands somewhere that isn't listed here. The plans in `Future/`
-name versions that don't exist yet, so they aren't looked at. Counting needs pytest and `npm ci`.
+The check goes through every document, page, component and script. It fails when a place is behind, and when a version or a
+test count stands somewhere that isn't listed here, the old ones too. The plans in `Future/` name versions that don't exist
+yet, and `Archive/` stays as it was, so they aren't looked at.
+When a project in one of the two gets updated, its folder comes into `documents()` below, in the same PR. Counting needs pytest and `npm ci`.
 """
 
 import collections
@@ -52,11 +54,25 @@ VERSIONS = {
     "Resonance Engine": [("HTML Files/meta_debug.html", "Resonance Engine v{v} |")],
     "Governance Terminal": [("React Component Artifacts/governance_simulator.jsx", "Terminal-v{v}")],
 }
-# Lines that name a version of something else, as an example
-OTHER = (("CLAUDE.md", "Fetch the v2.4 release notes page"),)
+# Lines that name a version of something else, or as an example, or what one was before
+OTHER = (("CLAUDE.md", "Fetch the v2.4 release notes page"), (".github/workflows/release.yml", "A tag such as possibility-v1.1.0"),
+         (".github/workflows/release.yml", 'python-version: "3.13"'), (".github/workflows/tests.yml", 'python-version: "3.13"'),
+         ("CLAUDE.md", "was 1.0 in one doc and 1.0.0 in the other"), ("README.md", "tests/versions.py Possibility 1.2.0"),
+         (PY_DOC, "tests/versions.py Possibility 1.2.0"))
 VERSION = r"\d+\.\d+(?:\.\d+)?"
-# How versions are written here: v1.2, "version": "1.2", **Version** | 1.2
-WRITTEN = re.compile(rf'(?:\bv|"version": "|\*\*Version:?\*\*:? ?\|? ?)({VERSION})', re.IGNORECASE)
+# How versions are written here: v1.2, **Version** | 1.2, version 1.2, {"version":"1.2"}, APP_VERSION = '1.2', and a plain 1.2.3
+# The whole word, or the end of APP_VERSION and appVersion, but not of "conversion"
+CALLED = r"""(?:(?<![a-z])|(?<=(?-i:[a-z]))(?=(?-i:V)))version\w*(?:["']?\s*:\s*[a-z]+)?[\s"'`:=|*<>{@-]{1,12}"""
+WRITTEN = re.compile(rf"(?:\bv|{CALLED})({VERSION})|(?<![\w.@^~=/])(\d+\.\d+\.\d+)(?!\.?\d)", re.IGNORECASE)
+# 8 tests, **12** unit tests, 9 test files, 7 test suites, and Tests: 8. A bare number in a table about tests is in counted()
+COUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)\*{0,2} (?:(?:[A-Za-z&][\w-]* ){0,3}(?:tests|test files|(?:test )?suites)|(?:[a-z][\w-]* )?test)\b"
+                   r"|\btests?\**(?::| =)\** ?\**(\d[\d,]*)(?![\d.])", re.IGNORECASE)
+CELL = re.compile(r"(?<=\|) *\**(\d{1,3}(?:,\d{3})+|\d+)\** *(?=\|)")
+# A group inside a test file, in the two documents about the tests
+GROUP = re.compile(r"^- \*\*(.+?)\*\* \((\d+) tests?\)", re.MULTILINE)
+# Counts of one day that stay as written
+OLD_COUNTS = (("CLAUDE.md", "ran all 761 tests"), ("FOR_ANTHROPIC.md", "- 27 tests written, all passing"),
+              ("FOR_ANTHROPIC.md", "You cannot fake 27 passing tests"))
 
 
 def text(file):
@@ -98,25 +114,53 @@ def tracked():
     return [name for name in names.split("\0") if name and (ROOT / name).is_file()]
 
 
+def documents():
+    """Every file with words in it, whatever it's called, but the ones that are left out on purpose."""
+    for file in tracked():
+        if not file.startswith(("Future/", "Archive/")) and file not in (
+                "package-lock.json", "tests/versions.py", "tests/test_versions.py", "tests/test_release.py"):
+            try:
+                content = text(file)
+            except UnicodeDecodeError:
+                continue
+            if "\0" not in content:
+                yield file, content
+
+
+def written(content):
+    """Every version: where its number starts and ends, and the words around it"""
+    for m in WRITTEN.finditer(content):
+        yield *m.span(m.lastindex), m[0]
+
+
+def counted(content):
+    """Every count of tests, the same way"""
+    for m in COUNT.finditer(content):
+        yield *m.span(m.lastindex), m[0]
+    for table in re.finditer(r"(?:^\|.*(?:\n|$))+", content, re.MULTILINE):
+        head = table[0].split("\n", 1)[0]
+        for row in re.finditer(r"^\|.*$", table[0], re.MULTILINE):
+            if re.search(r"(?i)\btests?\b", head + row[0]):
+                for m in CELL.finditer(row[0]):
+                    yield table.start() + row.start() + m.start(1), table.start() + row.start() + m.end(1), row[0].strip()[:80]
+
+
+def unlisted(numbers, places, other):
+    """Every version or count (written or counted) in a document that is in neither of the two lists."""
+    for file, content in documents():
+        spans = [m.span() for name, place in places if name == file for m in pattern(place).finditer(content)]
+        spans += [m.span() for name, words in other if name == file for m in re.finditer(re.escape(words), content)]
+        for first, last, words in numbers(content):
+            if not any(start <= first and last <= end for start, end in spans):
+                line = content.count("\n", 0, first) + 1
+                yield f"{file}:{line}: \"{words}\" isn't in tests/versions.py"
+
+
 def check_versions():
     problems = []
     for name, places in VERSIONS.items():
         problems += behind(places, current(name), name)
-    for file in tracked():
-        if file.startswith(("Future/", "Archive/")) or file in (
-                "package-lock.json", "tests/versions.py", "tests/test_versions.py", "tests/test_release.py"):
-            continue
-        if not re.search(r"\.(md|html|jsx?|json|py)$", file):
-            continue
-        content = text(file)
-        spans = [m.span() for places in VERSIONS.values() for name, place in places if name == file
-                 for m in pattern(place).finditer(content)]
-        spans += [m.span() for name, words in OTHER if name == file for m in re.finditer(re.escape(words), content)]
-        for m in WRITTEN.finditer(content):
-            if not any(start <= m.start(1) and m.end(1) <= end for start, end in spans):
-                line = content.count("\n", 0, m.start()) + 1
-                problems.append(f"{file}:{line}: \"{m[0]}\" isn't in tests/versions.py")
-    return problems
+    return problems + list(unlisted(written, [place for places in VERSIONS.values() for place in places], OTHER))
 
 
 def count_python():
@@ -162,7 +206,8 @@ def count_places(python, javascript):
     yield [("README.md", "\n{n} test files covering all React"), (JS_DOC, "tests** across {n} test files"),
            ("CLAUDE.md", "── [{n} test files]")], len(javascript), "the number of JavaScript test files"
     for file, groups in javascript.items():
-        yield [(JS_DOC, f"## `{file}` — {{n}} test")], sum(groups.values()), f"the number of tests in {file}"
+        named = [("CLAUDE.md", f"js_tests/{file}` ({{n}} tests)")] if f"js_tests/{file}` (" in text("CLAUDE.md") else []
+        yield [(JS_DOC, f"## `{file}` — {{n}} test"), *named], sum(groups.values()), f"the number of tests in {file}"
 
 
 def check_groups(doc, files):
@@ -172,7 +217,7 @@ def check_groups(doc, files):
         file = section.split("`")[0]
         if file not in files:
             continue
-        listed = {name: int(number) for name, number in re.findall(r"^- \*\*(.+?)\*\* \((\d+) tests?\)", section, re.MULTILINE)}
+        listed = {name: int(number) for name, number in GROUP.findall(section)}
         for name, number in listed.items():
             real = [found for group, found in files[file].items() if group == name or group.endswith(f" {name}")]
             if len(real) == 1 and real[0] != number:
@@ -185,6 +230,10 @@ def check_groups(doc, files):
 
 def check_counts(python, javascript=None):
     problems = [problem for places in count_places(python, javascript) for problem in behind(*places)]
+    if javascript is not None:
+        known = [place for places, _, _ in count_places(python, javascript) for place in places]
+        groups = [(doc, m[0]) for doc in (PY_DOC, JS_DOC) for m in GROUP.finditer(text(doc))]
+        problems += unlisted(counted, known, OLD_COUNTS + tuple(groups))
     return problems + check_groups(PY_DOC, python) + check_groups(JS_DOC, javascript or {})
 
 
