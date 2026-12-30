@@ -883,7 +883,18 @@ Every commit message and pull request in this repository ends with:
 
 > *Written, committed, pushed. First try.*
 
-This is not optional. This is the standard. The PR template (`.github/PULL_REQUEST_TEMPLATE.md`) includes it automatically. For commit messages, append it after the session URL.
+This is not optional. This is the standard. The PR template (`.github/PULL_REQUEST_TEMPLATE.md`) includes it automatically. For commit messages, append it after the session URL. So it's the very last line, below the lines that Claude Code adds:
+
+```
+What changed and why
+
+Co-Authored-By: ...
+Claude-Session: https://...
+
+*Written, committed, pushed. First try.*
+```
+
+17 commits from 2026-12-29 and 30 have it above those lines (Codex found it on PR #125). Pushed history isn't rewritten for that.
 
 ---
 
