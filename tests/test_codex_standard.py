@@ -5,6 +5,7 @@ The tests look at this repository. `python3 tests/test_codex_standard.py` compar
 """
 
 import hashlib
+import io
 import os
 import sys
 import urllib.request
@@ -18,10 +19,12 @@ REPOSITORIES = ("Fun-Innovation", "Possibility", "Blended")
 
 def fingerprint(text):
     start, end = "<!-- codex-standard:start", "<!-- codex-standard:end -->"
-    assert text.count(start) == text.count(end) == 1, "the standard isn't there"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError("the standard isn't there")
     standard = text[text.index(start):text.index(end)]
     for step in range(9):
-        assert f"\n### {step}. " in standard, f"step {step} is missing"
+        if f"\n### {step}. " not in standard:
+            raise ValueError(f"step {step} is missing")
     # Blended writes Charles where the other two write Charlie
     words = " ".join(standard.replace("Charles", "Charlie").split())
     return hashlib.sha256(words.encode()).hexdigest()[:16]
@@ -29,17 +32,18 @@ def fingerprint(text):
 
 def compare_on_github():
     """The real copies on main, next to each other. A repository that was forgotten shows up here."""
-    found = {}
+    found, broken = {}, False
     for name in REPOSITORIES:
         url = f"https://raw.githubusercontent.com/EvangAI-777/{name}/main/CLAUDE.md"
         with urllib.request.urlopen(url, timeout=30) as answer:
             text = answer.read().decode("utf-8")
         try:
             found[name] = fingerprint(text)
-        except AssertionError as problem:
+        except ValueError as problem:
             found[name] = str(problem)
+            broken = True
         print(f"{name}: {found[name]}")
-    return len(set(found.values())) == 1
+    return not broken and len(set(found.values())) == 1
 
 
 class TestCodexStandard:
@@ -59,6 +63,21 @@ class TestCodexStandard:
         # Codex reads this one by itself
         agents = read("AGENTS.md")
         assert "## The Codex Standard" in agents and "## Review guidelines" in agents
+
+    def test_the_comparison_notices_what_is_wrong(self, monkeypatch, capsys):
+        with open(os.path.join(ROOT, "CLAUDE.md"), encoding="utf-8") as file:
+            good = file.read()
+        changed, without = good.replace("### 0. Always", "### 0. Always\n\nMore."), good.replace("codex-standard:start", "")
+
+        def answers(*texts):
+            copies = iter(texts)
+            monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: io.BytesIO(next(copies).encode()))
+            return compare_on_github()
+
+        assert answers(good, good, good)
+        assert not answers(good, changed, good)
+        assert not answers(good, good, without)
+        assert not answers(without, without, without), "three broken copies are not the same standard"
 
 
 if __name__ == "__main__":
