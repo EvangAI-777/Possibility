@@ -784,7 +784,7 @@ Possibility/
 │   ├── try_release.py               → Tries the zip of a release (not part of the test counts)
 │   └── PYTHON_TESTS.md              → Python test suite documentation
 ├── js_tests/                        → JavaScript test suite (Jest)
-│   ├── [14 test files]              → 467 tests
+│   ├── [14 test files]              → 471 tests
 │   └── JAVASCRIPT_TESTS.md          → JavaScript test suite documentation
 ├── HTML Files/                      → Standalone HTML tools
 │   ├── meta_debug.html              → AI performance debug tool
