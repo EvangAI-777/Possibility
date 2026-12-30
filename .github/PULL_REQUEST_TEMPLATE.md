@@ -41,12 +41,6 @@
 - [ ] CI is green and Codex is clean on the newest commit
 - [ ] No box is left empty: `gh api repos/EvangAI-777/possibility/pulls/<number> --jq .body | grep -E '^ *- \[ \]'` finds nothing
 
-After merging: the Pages deploy is through, and the live home page opens.
-
----
-
-*Written, committed, pushed. First try.*
-
 ## After merging
 
 <!-- These can only be done once it's on main, so they're a list and not boxes. Say in the PR how they went. -->
@@ -54,3 +48,7 @@ After merging: the Pages deploy is through, and the live home page opens.
 - The tests on `main` are green
 - The Pages deploy is through, and the live home page and the changed pages open without errors
 - The next PR is made ready from what's held on the branch
+
+---
+
+*Written, committed, pushed. First try.*
