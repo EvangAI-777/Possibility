@@ -54,6 +54,18 @@ class TestVersions:
             readme.write("\nNow with v7.7.7\n")
         assert [problem for problem in versions.check_versions() if "v7.7.7" in problem and "README.md" in problem]
 
+    def test_opens_every_document(self, copy):
+        """A number that nobody listed, in any document and written in any way."""
+        counts = len(list(versions.unlisted(versions.COUNT, [], ())))
+        for file, content in list(versions.documents()):
+            for words in ("It's 7.7.6 today", "Version 7.7 is out", "Now with v7.7.7"):
+                (copy / file).write_text(content + f"\n{words}\n", encoding="utf-8", newline="")
+                assert any(problem.startswith(file) for problem in versions.check_versions()), (file, words)
+            for words in ("8 tests", "1 test", "**12** tests", "3 passing tests", "9 test files", "1,234 tests"):
+                (copy / file).write_text(content + f"\n{words} here\n", encoding="utf-8", newline="")
+                assert len(list(versions.unlisted(versions.COUNT, [], ()))) == counts + 1, (file, words)
+            (copy / file).write_text(content, encoding="utf-8", newline="")
+
     def test_notices_a_wrong_count(self, copy):
         doc = copy / "tests/PYTHON_TESTS.md"
         python = {"test_one.py": {"TestA": 2, "TestB": 1}}
