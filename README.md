@@ -165,6 +165,8 @@ GitHub runs all of them too, on every pull request and on every push to main (`.
 
 A [release](https://github.com/EvangAI-777/Possibility/releases) has `possibility.zip`: the web pages, the Python programs and the React components, to unzip and open without Git. GitHub makes it and tries it out by itself (`.github/workflows/release.yml`). To try one yourself: `python tests/try_release.py possibility.zip`, with Chrome or Chromium installed. There's no release yet.
 
+This repository works on its own. Charlie also has [Fun-Innovation](https://github.com/EvangAI-777/Fun-Innovation) and [Blended](https://github.com/EvangAI-777/Blended); nothing here reads, needs or waits for either of them.
+
 ### Prerequisites
 
 - **Python 3.x** with `pytest` (`pip install pytest`)
