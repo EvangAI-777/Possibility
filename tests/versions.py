@@ -55,12 +55,13 @@ VERSIONS = {
 }
 # Lines that name a version of something else, or as an example, or what one was before
 OTHER = (("CLAUDE.md", "Fetch the v2.4 release notes page"), (".github/workflows/release.yml", "A tag such as possibility-v1.1.0"),
+         (".github/workflows/release.yml", 'python-version: "3.13"'), (".github/workflows/tests.yml", 'python-version: "3.13"'),
          ("CLAUDE.md", "was 1.0 in one doc and 1.0.0 in the other"), ("README.md", "tests/versions.py Possibility 1.2.0"),
          (PY_DOC, "tests/versions.py Possibility 1.2.0"))
 VERSION = r"\d+\.\d+(?:\.\d+)?"
-# How versions are written here: v1.2, "version": "1.2", **Version** | 1.2, version 1.2, and a plain 1.2.3
-WRITTEN = re.compile(rf'(?:\bv|"version": "|\*\*Version:?\*\*:? ?\|? ?|\bversion:? )({VERSION})|(?<![\w.@^~=/])(\d+\.\d+\.\d+)(?!\.?\d)',
-                     re.IGNORECASE)
+# How versions are written here: v1.2, **Version** | 1.2, version 1.2, {"version":"1.2"}, APP_VERSION = '1.2', and a plain 1.2.3
+CALLED = r"""version\w*(?:["']?\s*:\s*[a-z]+)?[\s"'`:=|*<>{@-]{1,12}"""
+WRITTEN = re.compile(rf"(?:\bv|{CALLED})({VERSION})|(?<![\w.@^~=/])(\d+\.\d+\.\d+)(?!\.?\d)", re.IGNORECASE)
 COUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)\*{0,2} (?:passing |Python |JavaScript )?(?:tests?|test files)\b")
 # A group inside a test file, in the two documents about the tests
 GROUP = re.compile(r"^- \*\*(.+?)\*\* \((\d+) tests?\)", re.MULTILINE)
