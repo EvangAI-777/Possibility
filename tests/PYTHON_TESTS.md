@@ -58,7 +58,7 @@ Unit tests for the Omnidirectional Mathematics engine (`omnidirectional_math.py`
 
 ## `test_codex_standard.py` — 2 tests
 
-- **TestCodexStandard** (2 tests) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended. This repository's part, the box in the PR template and `AGENTS.md` are there
+- **TestCodexStandard** (2 tests) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended. This repository's part, the box in the PR template and `AGENTS.md` are there. Started by itself (`python3 tests/test_codex_standard.py`), the file compares the real copies of all three repositories on GitHub. `codex-standard.yml` does that once a day
 
 ---
 

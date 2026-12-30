@@ -850,6 +850,7 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
 - **Automatic tests** — `.github/workflows/tests.yml` runs both on every pull request and on every push to main
+- **The Codex Standard, compared** — `.github/workflows/codex-standard.yml` lays the copies in all three repositories next to each other, once a day and on demand. The tests only see this repository, so a forgotten one shows up here
 - **No TypeScript, no linter, no formatter** — Follow existing code style
 - **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v5`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
 - **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-5-6` at low effort, default max tokens: 2000 plus 4000 for thinking). REACTOR.html has its own copy of the call: change both together
@@ -1014,7 +1015,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **A plan** | Its own doc in `Future/` |
 | **A new kind of test, a rule, or how a PR goes** | This file and `.github/PULL_REQUEST_TEMPLATE.md` |
 | **What Codex should look for** | `AGENTS.md`, saying the same as this file. `CODEX.md` is its short map of the repository |
-| **The Codex Standard's shared part** | `CLAUDE.md` in Fun-Innovation, Blended and Possibility, in the same words, and the fingerprint in the check of each (`tests/test_codex_standard.py` here) |
+| **The Codex Standard's shared part** | `CLAUDE.md` in Fun-Innovation, Blended and Possibility, in the same words, and the fingerprint in the check of each (`tests/test_codex_standard.py` here). `.github/workflows/codex-standard.yml` compares the three real copies on GitHub once a day, for all three |
 | **A mistake worth learning from** | A battle scar in this file |
 | **Who made it** | "Builders" in `README.md`, and the credit line of the folder's doc |
 
