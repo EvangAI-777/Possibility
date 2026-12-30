@@ -37,7 +37,7 @@ These principles are not suggestions. They are the difference between work that 
 - **Read existing docs before proposing changes.** The answers to most questions are already documented. Do not guess when the documentation exists.
 - **Trust documented pitfalls.** If a pitfall says "NEVER do X," do not do X. Do not propose doing X. Do not suggest that X might work this time.
 - **Do not re-add known-bad flags.** If a flag was removed because it caused problems, it will cause the same problems again.
-- **One subsystem per PR.** Do not bundle unrelated changes. Each pull request should touch one subsystem and be reviewable in isolation.
+- **One subsystem per PR.** Do not bundle unrelated changes. Each pull request should touch one subsystem and be reviewable in isolation. The one exception is Charlie's, since 2026-12-30: when a review comes back with findings, everything held for this repository goes onto that same PR with the fixes, also from another subsystem, and the description says what each part is (see "What's held goes back with the findings").
 - **Believe user observations over theories.** If the user says "this crashes on Safari," do not respond with "it should work." Investigate what actually happens.
 
 ### Large File Creation: Sequential Section Commits (Battle Scar)
@@ -878,6 +878,9 @@ Charlie's, on 2026-12-29: what we found out about testing in one repository is t
 
 - **Old information hides in test files, too.** When the docs get looked through, go through the tests with them: headers, comments, counts, test tools, workflows and templates. In Blended that led to shortcuts for things that were gone, in Possibility to seven wrong counts.
 - **Docs with every change.** Every doc a change touches is updated in the same PR: `CLAUDE.md`, `README.md`, the docs of each folder, the docs about tests, roadmaps, versions, counts and the credit lines. Older words stay next to the new ones.
+- **Lists, tests and tables are never held back for Codex.** When something is found, the list, test or table it belongs to is updated right then, and saved on GitHub on the side branch while Codex reads. It goes into the current PR or the next one, and before a PR is merged, the side branch is checked for what still has to come along. "We don't want Codex to start over" is a reason to use the side branch, never a reason to leave something out or let it get lost.
+- **The order for every PR.** Since 2026-12-30: (1) all the testing is done and through; (2) the PR is finalized: the held work goes on, and the title, the description and the boxes say what really ran; (3) Codex; with findings, back to 1 on the same PR; (4) when it's clean, the check audit and the merge; (5) all the tests after merging: CI on main, the deploys, the live page, a build if one is due; (6) while those run, the next PRs are made ready from the work held on the branches. Nothing stays behind on a branch.
+- **What's held goes back with the findings.** When Codex comes back with findings, the fixes and everything held for that repository go onto that same PR. It gets a new title and description, and goes back to Codex. When Codex comes back clean, the check audit is run, the PR is merged, and what's held becomes the next PR.
 - **Memory with every step.** Claude's memory is updated when something is finished, merged or decided, not only at the end, and checked against the repo when it's read.
 - **The PR template says what we really do.** When a new kind of test or check joins the work, it gets a line in the template in the same PR.
 - **The template is run, not only filled in.** Right before every merge, on the newest commit: read the description from GitHub, really do or check each box, write the result next to it, tick it. None stays empty, and nothing gets merged before that.
@@ -899,7 +902,7 @@ Charlie's, on 2026-12-29: what we found out about testing in one repository is t
 - Don't delete markdown files without checking if tests reference them
 - Don't modify Auto AI JSON structure without running `test:py` (`test_agent_configs.py` validates schema)
 - Don't re-add flags or patterns that were previously removed for causing problems
-- Don't bundle unrelated changes — one subsystem per PR
+- Don't bundle unrelated changes — one subsystem per PR (the exception: held work that goes back with a review's findings, see above)
 - Don't work around a blocked site. When the cloud network refuses one, that step stops, Charlie gets a request card, and once Charlie allows it the step runs again from the start with the real site. No mirrors, copies or "it goes on without it", also right after a compaction
 
 ---
