@@ -56,17 +56,22 @@ class TestVersions:
 
     def test_opens_every_document(self, copy):
         """A number that nobody listed, in any document and written in any way."""
+        before = dict(versions.documents())
         counts = len(list(versions.unlisted(versions.COUNT, [], ())))
-        for file, content in list(versions.documents()):
-            for words in ("It's 7.7.6 today", "Version 7.7 is out", "Now with v7.7.7", '{"version":"7.7"}', '"version" : "7.7"',
-                          "const APP_VERSION = '7.7'", "version: '7.7',", '__version__="7.7"', "version: str = '7.7'", "version = `7.7`",
-                          "| **Version** | 7.7 |", '<Badge version="7.7" />', "version: 7.7"):
+
+        def plant(words):
+            for file, content in before.items():
                 (copy / file).write_text(content + f"\n{words}\n", encoding="utf-8", newline="")
-                assert any(problem.startswith(file) for problem in versions.check_versions()), (file, words)
-            for words in ("8 tests", "1 test", "**12** tests", "3 passing tests", "9 test files", "1,234 tests"):
-                (copy / file).write_text(content + f"\n{words} here\n", encoding="utf-8", newline="")
-                assert len(list(versions.unlisted(versions.COUNT, [], ()))) == counts + 1, (file, words)
-            (copy / file).write_text(content, encoding="utf-8", newline="")
+
+        for words in ("It's 7.7.6 today", "Version 7.7 is out", "Now with v7.7.7", '{"version":"7.7"}', '"version" : "7.7"',
+                      "const APP_VERSION = '7.7'", "version: '7.7',", '__version__="7.7"', "version: str = '7.7'", "version = `7.7`",
+                      "| **Version** | 7.7 |", '<Badge version="7.7" />', "version: 7.7"):
+            plant(words)
+            problems = versions.check_versions()
+            assert [file for file in before if not any(problem.startswith(file + ":") for problem in problems)] == [], words
+        for words in ("8 tests", "1 test", "**12** tests", "3 passing tests", "9 test files", "1,234 tests"):
+            plant(words + " here")
+            assert len(list(versions.unlisted(versions.COUNT, [], ()))) == counts + len(before), words
 
     def test_notices_a_wrong_count(self, copy):
         doc = copy / "tests/PYTHON_TESTS.md"

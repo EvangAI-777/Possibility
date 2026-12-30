@@ -1029,6 +1029,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **A file or folder added, moved or removed** | "Directory Layout" in this file, `README.md`, and every link to it. The site leaves some folders out (`deploy-pages.yml`) |
 | **A version** | `package.json` and `package-lock.json` together. The tag of a release has to match (`release.yml`). `python3 tests/versions.py <name> <version>` updates every place, for the agents in `Auto AI/` and the demos, too |
 | **A plan** | Its own doc in `Future/` |
+| **A project in `Future/` or `Archive/` gets updated** | `tests/versions.py` leaves both folders out for now. In the same PR, take that project's folder in, see "Not checked on purpose" below |
 | **A new kind of test, a rule, or how a PR goes** | This file and `.github/PULL_REQUEST_TEMPLATE.md` |
 | **What Codex should look for** | `AGENTS.md`, saying the same as this file. `CODEX.md` is its short map of the repository |
 | **The Codex Standard's shared part** | `CLAUDE.md` in Fun-Innovation, Blended and Possibility, in the same words, and the fingerprint in the check of each (`tests/test_codex_standard.py` here) |
@@ -1037,6 +1038,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 
 - **Commits and PRs (6, 7):** one subsystem per PR, with the exception for held work, and the closing line at the end (see Commit & PR Signature). Codex starts by itself when a PR opens or gets a push.
 - **Versions (5.4):** `python3 tests/versions.py` checks all of them, and every test count. CI runs it. Charlie's, on 2026-12-30: every single one, nothing skipped. It opens every document, page, component and script of this repository, and a number that isn't in its list is a mistake, whether it's current or an old one that was left behind.
+  - **Not checked on purpose, for now:** `Future/` and `Archive/`. `Future/` names versions that don't exist yet (the first desktop versions of GENO and CREATEME), and test counts from the day something was written. `Archive/` holds other people's pages as they were. Charlie's, on 2026-12-30: this is to be changed when a project in these folders gets updated. In the PR that updates it, let `documents()` in `tests/versions.py` open that project's folder, put its versions and counts into the list, and put the lines about plans and about the past with the exceptions. Then change this note.
 - **After the merge (8.2):** the tests and the Pages deploy on `main`, and the live pages.
 - **A release (8.3):** `possibility.zip`, by `release.yml`. The steps are under Releases in "Current Tech Stack & Conventions".
 

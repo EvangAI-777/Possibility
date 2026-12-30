@@ -6,7 +6,8 @@
 
 The check goes through every document, page, component and script. It fails when a place is behind, and when a version or a
 test count stands somewhere that isn't listed here, the old ones too. The plans in `Future/` name versions that don't exist
-yet, and `Archive/` stays as it was, so they aren't looked at. Counting needs pytest and `npm ci`.
+yet, and `Archive/` stays as it was, so they aren't looked at.
+When a project in one of the two gets updated, its folder comes into `documents()` below, in the same PR. Counting needs pytest and `npm ci`.
 """
 
 import collections
