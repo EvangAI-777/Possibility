@@ -63,4 +63,6 @@
 
 ---
 
+<!-- When Claude Code opens the PR, its session link goes here. The line below stays the last one. -->
+
 *Written, committed, pushed. First try.*

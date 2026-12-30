@@ -885,7 +885,7 @@ Every commit message and pull request in this repository ends with:
 
 > *Written, committed, pushed. First try.*
 
-This is not optional. This is the standard. The PR template (`.github/PULL_REQUEST_TEMPLATE.md`) includes it automatically. For commit messages, append it after the session URL. So it's the very last line, below the lines that Claude Code adds:
+This is not optional. This is the standard. The PR template (`.github/PULL_REQUEST_TEMPLATE.md`) includes it automatically. In a PR, Claude Code's GitHub access adds its own footer below it, always at the very end. For commit messages, append it after the session URL. So it's the very last line, below the lines that Claude Code adds:
 
 ```
 What changed and why
