@@ -46,3 +46,11 @@ After merging: the Pages deploy is through, and the live home page opens.
 ---
 
 *Written, committed, pushed. First try.*
+
+## After merging
+
+<!-- These can only be done once it's on main, so they're a list and not boxes. Say in the PR how they went. -->
+
+- The tests on `main` are green
+- The Pages deploy is through, and the live home page and the changed pages open without errors
+- The next PR is made ready from what's held on the branch
