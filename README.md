@@ -137,7 +137,7 @@ Planned extensions of the Possibility ecosystem — three desktop applications s
 
 ## Testing
 
-**813 tests** across Python and JavaScript, covering every layer of the project.
+**814 tests** across Python and JavaScript, covering every layer of the project.
 
 ### Quick Start
 
@@ -161,9 +161,9 @@ GitHub runs all of them too, on every pull request and on every push to main (`.
 - **Python 3.x** with `pytest` (`pip install pytest`)
 - **Node.js 24** (24.11 or newer) with npm — run `npm install` to set up JS dependencies
 
-### Python Test Suite — 346 tests
+### Python Test Suite — 347 tests
 
-4 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, and Auto AI agent config validation.
+5 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, Auto AI agent config validation, and the Codex Standard in `CLAUDE.md`.
 
 [Full test inventory](tests/PYTHON_TESTS.md)
 

@@ -26,6 +26,10 @@
 - [ ] Every member for every kind of issue: all pages, agents or components of that kind were checked, not only the one that came up
 - [ ] Refused sites: none, or allowed by Charlie and the step run again from the start
 
+**The Codex Standard**
+
+- [ ] The Codex Standard in `CLAUDE.md` was followed, steps 1 to 8, and a step was only skipped on purpose
+
 ## Check audit
 
 <!-- The very last step before merging, on the newest commit. Read this description from GitHub again and go through every box in it. -->
