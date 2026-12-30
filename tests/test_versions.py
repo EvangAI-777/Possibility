@@ -14,16 +14,19 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
 import versions  # noqa: E402
 
-KINDS = {".md", ".html", ".js", ".jsx", ".json", ".py", ".yml"}
+KINDS = {".md", ".html", ".js", ".jsx", ".json", ".py", ".yml", ".yaml", ".cfg", ""}
 
 
 @pytest.fixture
 def copy(tmp_path, monkeypatch):
     """The files that hold versions, in a folder where a test may change them."""
-    files = [file for file in versions.tracked() if not file.startswith(("Future/", "Archive/")) and Path(file).suffix in KINDS]
+    files = [file for file in versions.tracked() if not file.startswith(("Future/", "Archive/")) and Path(file).suffix in KINDS] + ["new/app.yaml", "new/app.cfg", "new/VERSION"]
     for file in files:
         (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / file, tmp_path / file)
+        if (ROOT / file).exists():
+            shutil.copy(ROOT / file, tmp_path / file)
+        else:
+            (tmp_path / file).write_text("A kind of file that isn't here yet\n", encoding="utf-8")
     monkeypatch.setattr(versions, "ROOT", tmp_path)
     monkeypatch.setattr(versions, "tracked", lambda: files)
     return tmp_path
@@ -60,7 +63,7 @@ class TestVersions:
         """A number that nobody listed, in any document and written in any way."""
         before = dict(versions.documents())
         assert {Path(file).suffix for file in before} == KINDS
-        counts = len(list(versions.unlisted(versions.COUNT, [], ())))
+        counts = len(list(versions.unlisted(versions.counted, [], ())))
 
         def plant(words):
             for file, content in before.items():
@@ -72,9 +75,11 @@ class TestVersions:
             plant(words)
             problems = versions.check_versions()
             assert [file for file in before if not any(problem.startswith(file + ":") for problem in problems)] == [], words
-        for words in ("8 tests", "1 test", "**12** tests", "3 passing tests", "9 test files", "1,234 tests"):
+        for words in ("8 tests", "1 test", "**12** tests", "3 passing tests", "9 test files", "1,234 tests",
+                      "8 unit tests", "9 brand new tests", "4 test suites", "Tests: 8", "**Tests:** 8",
+                      "\n| New tests | 88 |\n\n|", "\n| Page | Tests |\n|---|---|\n| New | **88** |\n\n|"):
             plant(words + " here")
-            assert len(list(versions.unlisted(versions.COUNT, [], ()))) == counts + len(before), words
+            assert len(list(versions.unlisted(versions.counted, [], ()))) == counts + len(before), words
 
     def test_notices_a_wrong_count(self, copy):
         doc = copy / "tests/PYTHON_TESTS.md"

@@ -64,7 +64,10 @@ VERSION = r"\d+\.\d+(?:\.\d+)?"
 # The whole word, or the end of APP_VERSION and appVersion, but not of "conversion"
 CALLED = r"""(?:(?<![a-z])|(?<=(?-i:[a-z]))(?=(?-i:V)))version\w*(?:["']?\s*:\s*[a-z]+)?[\s"'`:=|*<>{@-]{1,12}"""
 WRITTEN = re.compile(rf"(?:\bv|{CALLED})({VERSION})|(?<![\w.@^~=/])(\d+\.\d+\.\d+)(?!\.?\d)", re.IGNORECASE)
-COUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)\*{0,2} (?:passing |Python |JavaScript )?(?:tests?|test files)\b")
+# 8 tests, **12** unit tests, 9 test files, 7 test suites, and Tests: 8. A bare number in a table about tests is in counted()
+COUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)\*{0,2} (?:(?:[A-Za-z&][\w-]* ){0,3}(?:tests|test files|(?:test )?suites)|(?:[a-z][\w-]* )?test)\b"
+                   r"|\btests?\**(?::| =)\** ?\**(\d[\d,]*)(?![\d.])", re.IGNORECASE)
+CELL = re.compile(r"(?<=\|) *\**(\d{1,3}(?:,\d{3})+|\d+)\** *(?=\|)")
 # A group inside a test file, in the two documents about the tests
 GROUP = re.compile(r"^- \*\*(.+?)\*\* \((\d+) tests?\)", re.MULTILINE)
 # Counts of one day that stay as written
@@ -112,28 +115,52 @@ def tracked():
 
 
 def documents():
+    """Every file with words in it, whatever it's called, but the ones that are left out on purpose."""
     for file in tracked():
-        if not file.startswith(("Future/", "Archive/")) and re.search(r"\.(md|html|jsx?|json|py|ya?ml)$", file) and file not in (
+        if not file.startswith(("Future/", "Archive/")) and file not in (
                 "package-lock.json", "tests/versions.py", "tests/test_versions.py", "tests/test_release.py"):
-            yield file, text(file)
+            try:
+                content = text(file)
+            except UnicodeDecodeError:
+                continue
+            if "\0" not in content:
+                yield file, content
 
 
-def unlisted(regex, places, other):
-    """Every number that the regular expression finds in a document and that is in neither of the two lists."""
+def written(content):
+    """Every version: where its number starts and ends, and the words around it"""
+    for m in WRITTEN.finditer(content):
+        yield *m.span(m.lastindex), m[0]
+
+
+def counted(content):
+    """Every count of tests, the same way"""
+    for m in COUNT.finditer(content):
+        yield *m.span(m.lastindex), m[0]
+    for table in re.finditer(r"(?:^\|.*(?:\n|$))+", content, re.MULTILINE):
+        head = table[0].split("\n", 1)[0]
+        for row in re.finditer(r"^\|.*$", table[0], re.MULTILINE):
+            if re.search(r"(?i)\btests?\b", head + row[0]):
+                for m in CELL.finditer(row[0]):
+                    yield table.start() + row.start() + m.start(1), table.start() + row.start() + m.end(1), row[0].strip()[:80]
+
+
+def unlisted(numbers, places, other):
+    """Every version or count (written or counted) in a document that is in neither of the two lists."""
     for file, content in documents():
         spans = [m.span() for name, place in places if name == file for m in pattern(place).finditer(content)]
         spans += [m.span() for name, words in other if name == file for m in re.finditer(re.escape(words), content)]
-        for m in regex.finditer(content):
-            if not any(start <= m.start(m.lastindex) and m.end(m.lastindex) <= end for start, end in spans):
-                line = content.count("\n", 0, m.start()) + 1
-                yield f"{file}:{line}: \"{m[0]}\" isn't in tests/versions.py"
+        for first, last, words in numbers(content):
+            if not any(start <= first and last <= end for start, end in spans):
+                line = content.count("\n", 0, first) + 1
+                yield f"{file}:{line}: \"{words}\" isn't in tests/versions.py"
 
 
 def check_versions():
     problems = []
     for name, places in VERSIONS.items():
         problems += behind(places, current(name), name)
-    return problems + list(unlisted(WRITTEN, [place for places in VERSIONS.values() for place in places], OTHER))
+    return problems + list(unlisted(written, [place for places in VERSIONS.values() for place in places], OTHER))
 
 
 def count_python():
@@ -206,7 +233,7 @@ def check_counts(python, javascript=None):
     if javascript is not None:
         known = [place for places, _, _ in count_places(python, javascript) for place in places]
         groups = [(doc, m[0]) for doc in (PY_DOC, JS_DOC) for m in GROUP.finditer(text(doc))]
-        problems += unlisted(COUNT, known, OLD_COUNTS + tuple(groups))
+        problems += unlisted(counted, known, OLD_COUNTS + tuple(groups))
     return problems + check_groups(PY_DOC, python) + check_groups(JS_DOC, javascript or {})
 
 
