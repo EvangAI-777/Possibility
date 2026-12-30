@@ -1,0 +1,87 @@
+name: Release
+
+# Makes possibility.zip and tries it out. A tag such as possibility-v1.1.0 also makes a release with it,
+# or adds the zip to the release that was made with the tag on GitHub's website.
+
+on:
+  push:
+    tags: ["possibility-v*"]
+  pull_request:
+    paths:
+      - "index.html"
+      - "HTML Files/**"
+      - "Python Files/**"
+      - "React Component Artifacts/**"
+      - "tests/try_release.py"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Make the zip and try it
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(jq -r .version package.json)
+          test "$GITHUB_REF_NAME" = "possibility-v$version" || { echo "The tag is $GITHUB_REF_NAME, but package.json says $version"; exit 1; }
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Make the zip
+        run: |
+          git archive --format=zip --prefix=possibility/ -o possibility.zip HEAD \
+            index.html 'HTML Files/*.html' 'Python Files/*.py' 'React Component Artifacts/*.js*'
+      - name: Try it
+        run: python tests/try_release.py possibility.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: possibility
+          path: possibility.zip
+
+  tests:
+    name: All tests
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/tests.yml
+
+  release:
+    name: Release it
+    if: github.ref_type == 'tag'
+    needs: [build, tests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: possibility
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          notes="Download \`possibility.zip\`, unzip all of it, and open \`index.html\` in there. It has the web pages, the Python programs and the React components, which open in REACTOR. Some pages load a library from the internet, so they need a connection.
+
+          You don't need the two \"Source code\" files. GitHub adds the whole repository to every release by itself."
+          # Somebody may have made the release on GitHub's website, which makes the tag too. Then it only needs the file
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" possibility.zip --clobber
+            # Notes that are there already stay, with the instructions below them
+            body="$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)"
+            case "$body" in
+              *'Download `possibility.zip`'*) ;;
+              *) gh release edit "$GITHUB_REF_NAME" --notes "${body:+$body
+
+          }$notes" ;;
+            esac
+            exit
+          fi
+          gh release create "$GITHUB_REF_NAME" possibility.zip --verify-tag \
+            --title "Possibility ${GITHUB_REF_NAME#possibility-v}" \
+            --notes "$notes"

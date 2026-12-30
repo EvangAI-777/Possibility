@@ -4,7 +4,7 @@
 
 ---
 
-**348 tests** across 5 test files. Run with `python -m pytest tests/ -v`.
+**357 tests** across 7 test files. Run with `python -m pytest tests/ -v`.
 
 ## `test_possibility.py` — 61 tests
 
@@ -28,7 +28,8 @@ Structural validation for all Auto AI agent JSON configurations:
 - **TestShen** (6 tests) — Identity, system logic, behavioral weights validated in [0,1] range, philosophical assertions (humility=1.0, info_dumping=0.0), state machine
 - **TestMindEngineer** (7 tests) — Identity, Johnson Formula hierarchy (3 levels), diagnostic logic, action paths with priorities, workflow ordering, integration dimensions, constraints
 - **TestOmniWriter** (5 tests) — Identity (name, role, core principle), anti-patterns list, pipeline nodes (3 expected IDs), pipeline edges (3 connections), title and description
-- **TestProtocolCrossReferences** (4 tests) — All 3 M.E. Protocol files exist and parse correctly
+- **Protocol files** (3 tests) — All 3 M.E. Protocol files parse as valid dicts
+- **TestProtocolCrossReferences** (1 test) — All 3 M.E. Protocol files exist
 
 ## `test_congo.py` — 113 tests
 
@@ -58,7 +59,23 @@ Unit tests for the Omnidirectional Mathematics engine (`omnidirectional_math.py`
 
 ## `test_codex_standard.py` — 2 tests
 
-- **TestCodexStandard** (2 tests) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended. This repository's part, the box in the PR template and `AGENTS.md` are there
+- **TestCodexStandard** (2 tests) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended. This repository's part, the box in the PR template and `AGENTS.md` are there. It reads only this repository's copy and compares it with a fingerprint
+
+## `test_release.py` — 3 tests
+
+- **TestRelease** (3 tests) — The release step of `release.yml`, run against a pretend `gh`: a new release, one without text and one with text. The text stays, the instructions for the download come once, and a second run adds nothing
+
+## `test_versions.py` — 6 tests
+
+- **TestVersions** (6 tests) — Every version and every Python test count is the same everywhere it's written. Planted mistakes in a copy show that the check notices each place that's behind, a new place and a wrong count, and that the update reaches all of them
+
+## `versions.py` — not counted
+
+`python tests/versions.py` checks every version and every test count, the JavaScript ones included. `python tests/versions.py Possibility 1.2.0` gives a new version, everywhere it's written, and `--counts` corrects the test counts. CI runs it in the JavaScript job
+
+## `try_release.py` — not counted
+
+Tries the zip of a release: `python tests/try_release.py possibility.zip`. It opens every page in Chrome, follows the links between them, and runs the Python programs. `release.yml` runs it. Tried against four planted mistakes: a script error, a missing page, a missing home page and a program that stops
 
 ---
 

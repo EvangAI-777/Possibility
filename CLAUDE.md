@@ -709,6 +709,8 @@ REALITY 101 · THE BOOK OF TRUTH · The Calculus of Collapse · The Floor Reveal
 
 **2026-12-29** — Charlie runs the work on three repositories from one Claude Code session, "Minecraft Studio validation engine". It began in Fun Innovation on 2026-12-27, the day Minecraft Studio's validation engine was built. Blended was added on 2026-12-28 and Possibility on 2026-12-29. Here it brought the housekeeping of PRs #115 to #119. Claude can now also open a program and try it with mouse and keyboard, as it did with Blended. What slips through the tests, CI and Codex, Charlie and Claude play through live together and figure out.
 
+**2026-12-30** — Releases, and versions that can't be forgotten. A tag makes `possibility.zip`, tried out before it goes on the release. `tests/versions.py` knows every place of every version and test count. Its first run found two that nobody had noticed: the Omni Writer agent's config (not the writing app of the same name, which lives in Fun-Innovation) was 1.0 in one doc and 1.0.0 in the other two places, and one line in the test docs counted three tests that stand outside its class. Charlie decides when the first release is due.
+
 **2026-12-30** — Every repository works on its own. One session looks after three of them, but they aren't folders of one repository: nothing here reads, needs or waits for another one, and its tests, workflows and pull requests stand by themselves. Charlie said it after Claude had added a check here that went red because of something in Blended. That check is gone.
 
 **2026-12-29, later** — The pull request template has a check audit now: right before a merge every box is really checked, and none stays empty. The home page and the tests that are easy to forget have boxes of their own. What a list leaves for a person to try, Claude tries first where it can (a real browser, real clicks). Charlie asked for both in all three repositories.
@@ -776,6 +778,10 @@ Possibility/
 │   ├── test_omnidirectional_math.py → 130 tests
 │   ├── test_agent_configs.py        → 42 tests
 │   ├── test_codex_standard.py       → 2 tests
+│   ├── test_release.py              → 3 tests
+│   ├── test_versions.py             → 6 tests
+│   ├── versions.py                  → Checks and updates every version and test count (not part of the test counts)
+│   ├── try_release.py               → Tries the zip of a release (not part of the test counts)
 │   └── PYTHON_TESTS.md              → Python test suite documentation
 ├── js_tests/                        → JavaScript test suite (Jest)
 │   ├── [14 test files]              → 467 tests
@@ -852,6 +858,12 @@ See [README.md → Testing](README.md#testing) for commands, current counts, and
 - **Jest** — JS tests with jsdom, React Testing Library, Babel
 - **pytest** — Python tests
 - **Automatic tests** — `.github/workflows/tests.yml` runs both on every pull request and on every push to main
+- **Releases** — `.github/workflows/release.yml` makes `possibility.zip` from the web pages, the Python programs and the React components, and `tests/try_release.py` tries it out: every page in Chrome, every link between them, every program. On pull requests that touch one of them it stops there. With the tag `possibility-v<version>` all tests run as well, and the zip goes on the release. The version is the one in `package.json` and `package-lock.json`. How it goes:
+  1. The version is merged. The workflow stops when tag and version differ.
+  2. Charlie gets the link in chat, `https://github.com/EvangAI-777/Possibility/releases/new?tag=possibility-v<version>&target=main&title=Possibility%20<version>`, and the text to paste.
+  3. Charlie publishes it on GitHub's website, because cloud sessions can't push tags or edit releases. The title and text stay as Charlie wrote them, with the instructions for the download below.
+  4. Claude checks that `possibility.zip` is there, downloads it and runs `tests/try_release.py` on it.
+  - Charlie decides when a release is due. GENO and CREATEME get tags of their own when they become desktop apps (`Future/`)
 - **No TypeScript, no linter, no formatter** — Follow existing code style
 - **GitHub Pages** — Deploys from repo root via GitHub Actions (`actions/deploy-pages@v5`) on push to main. The workflow (`.github/workflows/deploy-pages.yml`) strips non-deployable directories (Python Files, React Component Artifacts, Auto AI, Future, Archive, tests, js_tests, .github, node_modules) and deploys what remains (`index.html` + `HTML Files/`). There is NO `docs/` directory.
 - **Shared Claude API client** — `React Component Artifacts/callClaude.js` (model: `claude-sonnet-5-6` at low effort, default max tokens: 2000 plus 4000 for thinking). REACTOR.html has its own copy of the call: change both together
@@ -906,12 +918,13 @@ Claude-Session: https://...
 
 Every change follows these steps, in this order, every time, whatever the size: code, docs, CI, a one-line fix. Ask at each step: *would Codex catch this?* Then catch it first. A step that doesn't apply is skipped on purpose, never by forgetting. Refer to items by number ("Codex Standard 3.2"). It's an item on the todo list before every commit, never after.
 
-It began in Blended, as a file of its own. Charlie made it the standard of all three repositories on 2026-12-30, in the file that every session reads first, because a rule in a separate file is a rule that gets missed. This part is the same, word for word, in Fun-Innovation, Blended and Possibility. When it changes in one, it changes in the other two as well, and a check in each repository notices when it doesn't. What's special to this repository comes right after it.
+It began in Blended, as a file of its own. Charlie made it the standard of all three repositories on 2026-12-30, in the file that every session reads first, because a rule in a separate file is a rule that gets missed. This part is the same, word for word, in Fun-Innovation, Blended and Possibility. When it changes in one, it changes in the other two as well, and the check in each repository, which reads only its own copy, notices a change. What's special to this repository comes right after it.
 
 ### 0. Always
 
 Charlie's, on 2026-12-29: what we found out about testing in one repository is true in all three.
 
+- **Each repository works on its own.** Charlie's, on 2026-12-30. One session looks after Fun-Innovation, Blended and Possibility, but they aren't folders of one repository. No test, workflow, doc or release in one of them reads, needs or waits for another one, and every command, commit, push and pull request stays in one repository. What they share, such as this part, stands in each as a copy of its own. It's easily forgotten right after a compaction, so that's when to read it again.
 - **Old information hides in test files, too.** When the docs get looked through, go through the tests with them: headers, comments, counts, test tools, workflows and templates. In Blended that led to shortcuts for things that were gone, in Possibility to seven wrong counts.
 - **Docs with every change.** Every doc a change touches is updated in the same PR, the docs about tests, roadmaps, versions, counts and the credit lines included. Which docs that is in this repository is step 4. Older words stay next to the new ones.
 - **Lists, tests and tables are never held back for Codex.** When something is found, the list, test or table it belongs to is updated right then, and saved on GitHub on the side branch while Codex reads. It goes into the current PR or the next one, and before a PR is merged, the side branch is checked for what still has to come along. "We don't want Codex to start over" is a reason to use the side branch, never a reason to leave something out or let it get lost.
@@ -977,7 +990,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 - **5.1 Read the whole `git diff`.** Every line, not a skim.
 - **5.2 Ordered lists:** every place that gives the same order agrees.
 - **5.3 "Always / never / first / last" statements:** search the diff for the subject; nothing in it contradicts them.
-- **5.4 Versions, counts, build numbers, PR numbers, commits and dates** match across every file that names them.
+- **5.4 Versions, counts, build numbers, PR numbers, commits and dates** match across every file that names them. Every repository has a command of its own, named below, that knows each place of every version, updates all of them, and fails when one is behind or a new place isn't in its list. A new place goes into that list in the same commit.
 - **5.5 Stale references:** search all the main docs for the version, count, build or wording being changed, not only the headlines. Tables, plans and small headings hide them.
 - **5.6 Verify by artifact:** to confirm that something is recorded, search for its commit, PR number or build number, not the topic.
 - **5.7 Fix every inconsistency before committing.** Not in a follow-up.
@@ -998,7 +1011,8 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 
 - **8.1 Merge.** When it's ready: the check audit, then the merge with the full commit ID. Charlie's yes to that covers every clean PR; when Charlie says to hold off, hold off. Then stop watching the PR and restart the branch from `origin/main`.
 - **8.2 After the merge:** the tests on `main`, the deploys, the live page, and a build or release if one is due. What Charlie should try goes to Charlie in chat, and into the PR.
-- **8.3 Session end:** anything the next session needs is written into the doc it belongs to, and everything is pushed.
+- **8.3 A release** goes the same way in each repository. The version is merged first. Then Charlie gets a link with the tag and title filled in and the text to paste, in chat, and publishes it. The workflow checks the tag against the version, builds, tries the result out, and adds the files; the title and text on the release stay. Claude checks that the files are there and work. When one is due is Charlie's decision, and stands in the part below.
+- **8.4 Session end:** anything the next session needs is written into the doc it belongs to, and everything is pushed.
 
 <!-- codex-standard:end -->
 
@@ -1013,6 +1027,7 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **A tool, component or agent does something new or different** | The doc of its folder (`HTML Files/TOOLS.md`, `React Component Artifacts/COMPONENTS.md`, `Auto AI/AGENTS.md` and the agent's own doc), `README.md`, and `index.html` if it's on the home page |
 | **Tests added or removed** | `tests/PYTHON_TESTS.md` or `js_tests/JAVASCRIPT_TESTS.md`, class by class, and the counts in `README.md` and this file |
 | **A file or folder added, moved or removed** | "Directory Layout" in this file, `README.md`, and every link to it. The site leaves some folders out (`deploy-pages.yml`) |
+| **A version** | `package.json` and `package-lock.json` together. The tag of a release has to match (`release.yml`). `python3 tests/versions.py <name> <version>` updates every place, for the agents in `Auto AI/` and the demos, too |
 | **A plan** | Its own doc in `Future/` |
 | **A new kind of test, a rule, or how a PR goes** | This file and `.github/PULL_REQUEST_TEMPLATE.md` |
 | **What Codex should look for** | `AGENTS.md`, saying the same as this file. `CODEX.md` is its short map of the repository |
@@ -1021,7 +1036,9 @@ For every commit that touches docs, or any file with links, ordered lists, versi
 | **Who made it** | "Builders" in `README.md`, and the credit line of the folder's doc |
 
 - **Commits and PRs (6, 7):** one subsystem per PR, with the exception for held work, and the closing line at the end (see Commit & PR Signature). Codex starts by itself when a PR opens or gets a push.
+- **Versions (5.4):** `python3 tests/versions.py` checks all of them, and every test count. CI runs it. Charlie's, on 2026-12-30: every single one, nothing skipped.
 - **After the merge (8.2):** the tests and the Pages deploy on `main`, and the live pages.
+- **A release (8.3):** `possibility.zip`, by `release.yml`. The steps are under Releases in "Current Tech Stack & Conventions".
 
 ---
 

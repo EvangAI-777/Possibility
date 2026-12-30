@@ -22,6 +22,8 @@
 - [ ] Both copies of the Claude API call (`callClaude.js` and `REACTOR.html`) changed together
 - [ ] Auto AI: the JSON files are valid, and the `.md` files they name exist
 - [ ] Python files started from the command line, with wrong input too
+- [ ] The zip of a release: `python tests/try_release.py possibility.zip`, when a page, a program, a component or `release.yml` changed
+- [ ] Every version and test count is current: `python tests/versions.py`
 - [ ] Test counts match in `README.md`, `CLAUDE.md`, `PYTHON_TESTS.md` and `JAVASCRIPT_TESTS.md`
 - [ ] Every member for every kind of issue: all pages, agents or components of that kind were checked, not only the one that came up
 - [ ] Refused sites: none, or allowed by Charlie and the step run again from the start
@@ -34,6 +36,7 @@
 - [ ] A new check was tried against a planted mistake, and run against the whole repository (3.1, 3.4)
 - [ ] The docs table in the Codex Standard was gone through row by row, `AGENTS.md` included (4)
 - [ ] The whole diff was read, every line. What was removed still stands somewhere, or Charlie said yes (5)
+- [ ] This repository works on its own: nothing here reads, needs or waits for Fun-Innovation or Blended
 - [ ] The title and description match the final diff (7.1)
 
 ## Check audit
@@ -57,6 +60,7 @@
 
 - The tests on `main` are green
 - The Pages deploy is through, and the live home page and the changed pages open without errors
+- For a release: `possibility.zip` is on it, and works
 - The PR isn't watched any more, and the branch is restarted from `main`
 - What the next session needs is in the doc it belongs to, and in Claude's memory
 - The next PR is made ready from what's held on the branch

@@ -138,7 +138,7 @@ Planned extensions of the Possibility ecosystem — three desktop applications s
 
 ## Testing
 
-**815 tests** across Python and JavaScript, covering every layer of the project.
+**824 tests** across Python and JavaScript, covering every layer of the project.
 
 ### Quick Start
 
@@ -157,14 +157,22 @@ npm test
 
 GitHub runs all of them too, on every pull request and on every push to main (`.github/workflows/tests.yml`).
 
+### Versions
+
+`python tests/versions.py` checks every version and every test count in the repository, and `python tests/versions.py Possibility 1.2.0` updates one everywhere it's written.
+
+### Releases
+
+A [release](https://github.com/EvangAI-777/Possibility/releases) has `possibility.zip`: the web pages, the Python programs and the React components, to unzip and open without Git. GitHub makes it and tries it out by itself (`.github/workflows/release.yml`). To try one yourself: `python tests/try_release.py possibility.zip`, with Chrome or Chromium installed. There's no release yet.
+
 ### Prerequisites
 
 - **Python 3.x** with `pytest` (`pip install pytest`)
 - **Node.js 24** (24.11 or newer) with npm — run `npm install` to set up JS dependencies
 
-### Python Test Suite — 348 tests
+### Python Test Suite — 357 tests
 
-5 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, Auto AI agent config validation, and the Codex Standard in `CLAUDE.md`.
+7 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, Auto AI agent config validation, the Codex Standard in `CLAUDE.md`, the release step, and that every version and test count is the same everywhere.
 
 [Full test inventory](tests/PYTHON_TESTS.md)
 

@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:  # a release runs them, too (release.yml)
 
 permissions:
   contents: read
@@ -32,3 +33,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:js
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pytest
+      - name: Every version and test count is the same everywhere
+        run: python tests/versions.py
