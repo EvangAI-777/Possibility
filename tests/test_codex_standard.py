@@ -6,7 +6,7 @@ import os
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 # The same in all three repositories. When the standard changes, change it in all three, and this too.
-FINGERPRINT = "1b6eb545c3f54374"
+FINGERPRINT = "974940099ad80b9f"
 
 
 class TestCodexStandard:
