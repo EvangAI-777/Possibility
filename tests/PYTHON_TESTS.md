@@ -4,7 +4,7 @@
 
 ---
 
-**358 tests** across 7 test files. Run with `python -m pytest tests/ -v`.
+**359 tests** across 7 test files. Run with `python -m pytest tests/ -v`.
 
 ## `test_possibility.py` — 61 tests
 
@@ -65,9 +65,9 @@ Unit tests for the Omnidirectional Mathematics engine (`omnidirectional_math.py`
 
 - **TestRelease** (3 tests) — The release step of `release.yml`, run against a pretend `gh`: a new release, one without text and one with text. The text stays, the instructions for the download come once, and a second run adds nothing
 
-## `test_versions.py` — 7 tests
+## `test_versions.py` — 8 tests
 
-- **TestVersions** (7 tests) — Every version and every Python test count is the same everywhere it's written. Planted mistakes in a copy show that the check notices each place that's behind, a new place and a wrong count, that it opens every document, and that the update reaches all of them
+- **TestVersions** (8 tests) — Every version and every Python test count is the same everywhere it's written. Planted mistakes in a copy show that the check notices each place that's behind, a new place and a wrong count, that it opens every kind of document, that a "conversion" isn't a version, and that the update reaches all of them
 
 ## `versions.py` — not counted
 

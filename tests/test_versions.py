@@ -14,11 +14,13 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
 import versions  # noqa: E402
 
+KINDS = {".md", ".html", ".js", ".jsx", ".json", ".py", ".yml"}
+
 
 @pytest.fixture
 def copy(tmp_path, monkeypatch):
     """The files that hold versions, in a folder where a test may change them."""
-    files = [file for file in versions.tracked() if file.endswith((".md", ".html", ".jsx", ".json"))]
+    files = [file for file in versions.tracked() if not file.startswith(("Future/", "Archive/")) and Path(file).suffix in KINDS]
     for file in files:
         (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / file, tmp_path / file)
@@ -57,6 +59,7 @@ class TestVersions:
     def test_opens_every_document(self, copy):
         """A number that nobody listed, in any document and written in any way."""
         before = dict(versions.documents())
+        assert {Path(file).suffix for file in before} == KINDS
         counts = len(list(versions.unlisted(versions.COUNT, [], ())))
 
         def plant(words):
@@ -65,7 +68,7 @@ class TestVersions:
 
         for words in ("It's 7.7.6 today", "Version 7.7 is out", "Now with v7.7.7", '{"version":"7.7"}', '"version" : "7.7"',
                       "const APP_VERSION = '7.7'", "version: '7.7',", '__version__="7.7"', "version: str = '7.7'", "version = `7.7`",
-                      "| **Version** | 7.7 |", '<Badge version="7.7" />', "version: 7.7"):
+                      "| **Version** | 7.7 |", '<Badge version="7.7" />', "version: 7.7", "const appVersion = '7.7'"):
             plant(words)
             problems = versions.check_versions()
             assert [file for file in before if not any(problem.startswith(file + ":") for problem in problems)] == [], words
@@ -79,3 +82,8 @@ class TestVersions:
         doc.write_text("# Tests\n\n## `test_one.py` — 3 tests\n\n- **TestA** (3 tests) — x\n- **TestB** (1 test) — y\n", encoding="utf-8")
         problems = "\n".join(versions.check_groups("tests/PYTHON_TESTS.md", python))
         assert "TestA says 3, and it has 2" in problems and "add up to 4" in problems
+
+    def test_a_conversion_is_no_version(self, copy):
+        with open(copy / "README.md", "a", encoding="utf-8") as readme:
+            readme.write("\nThe conversion 2.0 is an inversion: 7.7\n")
+        assert versions.check_versions() == []

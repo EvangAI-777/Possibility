@@ -779,7 +779,7 @@ Possibility/
 │   ├── test_agent_configs.py        → 42 tests
 │   ├── test_codex_standard.py       → 2 tests
 │   ├── test_release.py              → 3 tests
-│   ├── test_versions.py             → 7 tests
+│   ├── test_versions.py             → 8 tests
 │   ├── versions.py                  → Checks and updates every version and test count (not part of the test counts)
 │   ├── try_release.py               → Tries the zip of a release (not part of the test counts)
 │   └── PYTHON_TESTS.md              → Python test suite documentation

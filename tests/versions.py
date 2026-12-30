@@ -61,7 +61,8 @@ OTHER = (("CLAUDE.md", "Fetch the v2.4 release notes page"), (".github/workflows
          (PY_DOC, "tests/versions.py Possibility 1.2.0"))
 VERSION = r"\d+\.\d+(?:\.\d+)?"
 # How versions are written here: v1.2, **Version** | 1.2, version 1.2, {"version":"1.2"}, APP_VERSION = '1.2', and a plain 1.2.3
-CALLED = r"""version\w*(?:["']?\s*:\s*[a-z]+)?[\s"'`:=|*<>{@-]{1,12}"""
+# The whole word, or the end of APP_VERSION and appVersion, but not of "conversion"
+CALLED = r"""(?:(?<![a-z])|(?<=(?-i:[a-z]))(?=(?-i:V)))version\w*(?:["']?\s*:\s*[a-z]+)?[\s"'`:=|*<>{@-]{1,12}"""
 WRITTEN = re.compile(rf"(?:\bv|{CALLED})({VERSION})|(?<![\w.@^~=/])(\d+\.\d+\.\d+)(?!\.?\d)", re.IGNORECASE)
 COUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)\*{0,2} (?:passing |Python |JavaScript )?(?:tests?|test files)\b")
 # A group inside a test file, in the two documents about the tests
