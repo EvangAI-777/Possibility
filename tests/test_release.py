@@ -12,8 +12,8 @@ WORKFLOW = Path(__file__).parents[1] / ".github/workflows/release.yml"
 PRETEND_GH = """#!/bin/bash
 case "$2 $4" in
   "view ") [ -e body ] ;;
-  "view --json") cat body ;;
-  "upload "*) echo "$4" > uploaded ;;
+  "view --json") if [ "$5" = assets ]; then cat assets 2>/dev/null || true; else cat body; fi ;;
+  "upload "*) echo "$4" >> uploaded; echo "$4" >> assets ;;
   "edit --notes") printf '%s' "$5" > body ;;
   "create "*) echo created > uploaded; printf '%s' "${@: -1}" > body ;;
   *) echo "gh $*" >&2; exit 1 ;;
@@ -31,7 +31,7 @@ def release(folder, body):
     subprocess.run(["bash", "-e", "-c", textwrap.dedent(step)], cwd=folder, check=True, timeout=30,
                    env={**os.environ, "PATH": f"{folder}{os.pathsep}{os.environ['PATH']}",
                         "GITHUB_REF_NAME": "possibility-v9.9.9"})
-    assert (folder / "uploaded").exists()
+    assert (folder / "uploaded").exists() or (folder / "assets").exists()
     return (folder / "body").read_text(encoding="utf-8")
 
 
@@ -44,3 +44,9 @@ class TestRelease:
         assert text.count("Download `possibility.zip`") == 1 and '"Source code"' in text
         assert "\n " not in text
         assert release(tmp_path, None) == text  # running it again adds nothing
+
+    def test_a_file_that_is_there_stays(self, tmp_path):
+        """An upload over an old file deletes that one first, so a failed upload would have left the release without it."""
+        (tmp_path / "assets").write_text("possibility.zip\n", encoding="utf-8")
+        release(tmp_path, "Mine")
+        assert not (tmp_path / "uploaded").exists()

@@ -4,7 +4,7 @@
 
 ---
 
-**359 tests** across 7 test files. Run with `python -m pytest tests/ -v`.
+**360 tests** across 7 test files. Run with `python -m pytest tests/ -v`.
 
 ## `test_possibility.py` — 61 tests
 
@@ -61,9 +61,9 @@ Unit tests for the Omnidirectional Mathematics engine (`omnidirectional_math.py`
 
 - **TestCodexStandard** (2 tests) — The Codex Standard in `CLAUDE.md` has all nine steps, and the same words as in Fun-Innovation and Blended. This repository's part, the box in the PR template and `AGENTS.md` are there. It reads only this repository's copy and compares it with a fingerprint
 
-## `test_release.py` — 3 tests
+## `test_release.py` — 4 tests
 
-- **TestRelease** (3 tests) — The release step of `release.yml`, run against a pretend `gh`: a new release, one without text and one with text. The text stays, the instructions for the download come once, and a second run adds nothing
+- **TestRelease** (4 tests) — The release step of `release.yml`, run against a pretend `gh`: a new release, one without text and one with text. The text stays, the instructions for the download come once, and a second run adds nothing. A file that the release has already stays, so a failed upload can't leave it without one
 
 ## `test_versions.py` — 8 tests
 
