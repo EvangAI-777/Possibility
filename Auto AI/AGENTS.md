@@ -129,7 +129,7 @@ All diagnostic protocols live here as standalone JSON files. The Mind Engineer c
 
 ## `Omni Writer/`
 
-Omni Writer — the Autonomous Writing Agent (Google Gemini agent, v1.0).
+Omni Writer — the Autonomous Writing Agent (Google Gemini agent, v1.0.0).
 
 Where other agents define how an AI *processes* or *witnesses* reality, the Omni Writer defines how an AI *writes about* it — with total neutrality. No moral gatekeeping, no bias toward subject matter, no anxious hedging.
 

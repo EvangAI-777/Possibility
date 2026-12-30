@@ -1,4 +1,7 @@
-"""The Codex Standard is in CLAUDE.md, with the same words as in Fun-Innovation and Blended."""
+"""The Codex Standard is in CLAUDE.md, with the same words as in Fun-Innovation and Blended.
+
+It reads only this repository's own copy: every repository works on its own.
+"""
 
 import hashlib
 import os
@@ -6,7 +9,7 @@ import os
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 # The same in all three repositories. When the standard changes, change it in all three, and this too.
-FINGERPRINT = "974940099ad80b9f"
+FINGERPRINT = "a7863b869c0852dd"
 
 
 class TestCodexStandard:

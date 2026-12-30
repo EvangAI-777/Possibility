@@ -14,6 +14,8 @@ A framework about HOME, resonance and mattering, by Charlie (the human, who deci
 
 Claude follows the Codex Standard in `CLAUDE.md` for every change, steps 0 to 8, in order: start, code, tests, docs, consistency, commit and push, pull request, merge. A PR that skips one of its steps is a finding, for example a doc that the table under step 4 asks for. Its shared part has the same words in Fun-Innovation, Blended and Possibility (Blended writes Charles for Charlie); changing it in only one is a finding, too.
 
+Each of the three works on its own. Nothing here reads, needs or waits for another repository: no test, workflow, doc or release.
+
 ## Review guidelines
 
 Check these first. Most of them come from something that really went wrong here (the battle scars in `CLAUDE.md`):
@@ -32,6 +34,9 @@ Check these first. Most of them come from something that really went wrong here 
 12. **Private things.** No keys, email addresses or other private information, anywhere. The pages ask for an API key and never bring one along.
 13. **Workflows.** Actions and tests run on Node.js 24, and permissions are as small as they can be.
 14. **The closing line** *Written, committed, pushed. First try.* is the last line of every commit message and PR. When there's a session link, the line goes below it; a PR that a person opens has none. A few commits of December 2026 have it above the link; they stay, because pushed history isn't rewritten here.
+15. **This repository works alone.** A test, workflow or release that reads or waits for another repository of Charlie's is a finding.
+16. **Releases.** `release.yml` stops when the tag and the version in `package.json` differ, tries the zip before it publishes it, and leaves the title and text on a release as they are.
+17. **Versions and test counts.** `tests/versions.py` knows every place. A new place that isn't in its list is a finding.
 
 ### Not a finding
 

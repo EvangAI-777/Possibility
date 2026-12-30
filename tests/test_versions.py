@@ -1,0 +1,62 @@
+"""Every version and every test count is the same everywhere: versions.py knows all the places.
+
+The planted mistakes run on a copy, so they show that the check notices each kind. The JavaScript tests are counted in
+their own job in CI, by `python tests/versions.py`.
+"""
+
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).parents[1]
+sys.path.insert(0, str(Path(__file__).parent))
+import versions  # noqa: E402
+
+
+@pytest.fixture
+def copy(tmp_path, monkeypatch):
+    """The files that hold versions, in a folder where a test may change them."""
+    files = [file for file in versions.tracked() if file.endswith((".md", ".html", ".jsx", ".json"))]
+    for file in files:
+        (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / file, tmp_path / file)
+    monkeypatch.setattr(versions, "ROOT", tmp_path)
+    monkeypatch.setattr(versions, "tracked", lambda: files)
+    return tmp_path
+
+
+class TestVersions:
+    def test_every_version_is_current(self):
+        assert versions.check_versions() == []
+
+    def test_every_python_count_is_current(self):
+        assert versions.check_counts(versions.count_python()) == []
+
+    def test_notices_every_place_that_is_behind(self, copy):
+        for places in versions.VERSIONS.values():
+            for file, place in places[1:]:
+                before = versions.text(file)
+                versions.write(file, place, "9.9.9")
+                assert any(problem.startswith(file) for problem in versions.check_versions()), (file, place)
+                (copy / file).write_text(before, encoding="utf-8", newline="")
+
+    def test_updates_every_place(self, copy):
+        for name, places in versions.VERSIONS.items():
+            for place in places:
+                versions.write(*place, "9.9.9")
+            assert versions.current(name) == "9.9.9"
+        assert versions.check_versions() == []
+
+    def test_notices_a_new_place(self, copy):
+        with (copy / "README.md").open("a", encoding="utf-8") as readme:
+            readme.write("\nNow with v7.7.7\n")
+        assert [problem for problem in versions.check_versions() if "v7.7.7" in problem and "README.md" in problem]
+
+    def test_notices_a_wrong_count(self, copy):
+        doc = copy / "tests/PYTHON_TESTS.md"
+        python = {"test_one.py": {"TestA": 2, "TestB": 1}}
+        doc.write_text("# Tests\n\n## `test_one.py` — 3 tests\n\n- **TestA** (3 tests) — x\n- **TestB** (1 test) — y\n", encoding="utf-8")
+        problems = "\n".join(versions.check_groups("tests/PYTHON_TESTS.md", python))
+        assert "TestA says 3, and it has 2" in problems and "add up to 4" in problems

@@ -60,6 +60,8 @@ Use this file to start fast, then consult `CLAUDE.md` for anything nuanced.
 
 `CLAUDE.md` has the Codex Standard: the steps every change goes through, the same in Fun-Innovation, Blended and Possibility. Claude works by it so that a review finds nothing Claude missed. A PR that skips one of its steps is a finding.
 
+Each repository works on its own: nothing here reads, needs or waits for another one.
+
 ---
 
 ## 6) Collaboration Context
