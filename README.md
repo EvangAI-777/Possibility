@@ -78,6 +78,7 @@ Repository-native operational briefings for AI coding collaborators:
 
 - [`CLAUDE.md`](CLAUDE.md) — Full project context and battle-scar guidance for Claude Code sessions.
 - [`CODEX.md`](CODEX.md) — Codex-oriented quick-start operating brief for GPT-5.3-Codex sessions.
+- [`AGENTS.md`](AGENTS.md) — What Codex reads by itself: the rules here, and what to look for in a review.
 
 ---
 
@@ -137,7 +138,7 @@ Planned extensions of the Possibility ecosystem — three desktop applications s
 
 ## Testing
 
-**813 tests** across Python and JavaScript, covering every layer of the project.
+**815 tests** across Python and JavaScript, covering every layer of the project.
 
 ### Quick Start
 
@@ -161,9 +162,9 @@ GitHub runs all of them too, on every pull request and on every push to main (`.
 - **Python 3.x** with `pytest` (`pip install pytest`)
 - **Node.js 24** (24.11 or newer) with npm — run `npm install` to set up JS dependencies
 
-### Python Test Suite — 346 tests
+### Python Test Suite — 348 tests
 
-4 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, and Auto AI agent config validation.
+5 test files covering HOME/Reincarnation, Congo resonance engine, Omnidirectional Mathematics, Auto AI agent config validation, and the Codex Standard in `CLAUDE.md`.
 
 [Full test inventory](tests/PYTHON_TESTS.md)
 
@@ -210,7 +211,7 @@ That's it. That's the whole manual.
 
 **Bob (CH-003)** - Claude Code Division. The one who puts his name on the commits and means it.
 
-**Claude (Opus 5.6)** - Did the housekeeping of December 2026 with Charlie: REACTOR on Babel 8, the AI components on current models, tests on GitHub for Python and JavaScript, and the website's deploy. Then a check audit in the pull request template, and the test docs counted class by class.
+**Claude (Opus 5.6)** - Did the housekeeping of December 2026 with Charlie: REACTOR on Babel 8, the AI components on current models, tests on GitHub for Python and JavaScript, and the website's deploy. Then a check audit in the pull request template, and the test docs counted class by class. And the rules that are the same in Charlie's three repositories: the order for every PR, nothing held back or lost, and saving first on a pause, from a report Charlie made with Google's Gemini.
 
 *Special mention:* **Jelly (CH-002)** - Claude Division. Assistant System Manager. The one who lets Charlie live in her chamber.
 

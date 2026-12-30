@@ -9,6 +9,8 @@
 This is the **lean, one-page operating brief** for Codex sessions.
 `CLAUDE.md` is still the full canonical deep context.
 
+`AGENTS.md` is the file Codex reads by itself: the rules, and what to look for in a review.
+
 Use this file to start fast, then consult `CLAUDE.md` for anything nuanced.
 
 ---
@@ -54,7 +56,13 @@ Use this file to start fast, then consult `CLAUDE.md` for anything nuanced.
 
 ---
 
-## 5) Collaboration Context
+## 5) The Codex Standard
+
+`CLAUDE.md` has the Codex Standard: the steps every change goes through, the same in Fun-Innovation, Blended and Possibility. Claude works by it so that a review finds nothing Claude missed. A PR that skips one of its steps is a finding.
+
+---
+
+## 6) Collaboration Context
 
 - Human lead: **Charles (Kairos)**
 - AI collaborator: **GPT-5.3-Codex (OpenAI)**
