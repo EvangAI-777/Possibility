@@ -4,7 +4,7 @@
 
 ---
 
-**471 tests** across 14 test files. Run with `npx jest --verbose`.
+**481 tests** across 15 test files. Run with `npx jest --verbose`.
 
 **Infrastructure:** Jest + React Testing Library + Babel (configured in `package.json`). Lucide React icons are mocked via `js_tests/__mocks__/lucide-react.js`. React components that call the Claude API are tested with mocked `fetch`, verifying correct endpoint, model, tokens, and message structure without making real API calls.
 
@@ -190,6 +190,13 @@ The Babel setup of the pages that turn JSX into JavaScript in the browser:
 - **Pinned Babel** (2 tests) — `REACTOR.html` and `handshake_copilot.html` ask for one major version of Babel, so a new one can't break them by itself
 - **Classic JSX runtime** (1 test) — REACTOR asks for it, because the default one adds an `import` that a plain script can't run
 - **Icons** (4 tests) — They're drawn from Lucide's file, whether it names one `BookOpen` or `book-open` and with or without the `svg` around its shapes, and one that Lucide doesn't have is a dot
+
+## `web_libraries.test.js` — 10 tests
+
+The four pages that load libraries from the web, `REACTOR.html`, `MARKER.html`, `handshake_copilot.html` and `compound_interest_explainer.html`:
+
+- **The pages** (5 tests) — It's these four, each names what it needs from every library, and all of them have the same `loadMissing`
+- **loadMissing** (5 tests) — A library that didn't arrive, or only half, is fetched once more. When it stays away the page says which one and from where, and it goes on without an optional one
 
 ---
 

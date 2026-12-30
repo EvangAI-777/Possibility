@@ -6,9 +6,29 @@
   <title>MARKER — Markdown Viewer & Renderer</title>
 
   <!-- ── CDN Dependencies ──────────────────────────────────────────────── -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" data-needs="marked.parse"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js" data-needs="hljs.highlight" data-optional></script>
+  <script>
+    // A library that didn't arrive from the web is fetched once more. If it's still missing, the page says which one
+    async function loadMissing() {
+      const there = (path) => path.split('.').reduce((from, name) => from && from[name], window);
+      for (const tag of document.querySelectorAll('script[data-needs]')) {
+        const needs = tag.dataset.needs;
+        if (there(needs)) continue;
+        await new Promise((done) => {
+          const again = document.createElement('script');
+          again.src = tag.src;
+          if (tag.crossOrigin) again.crossOrigin = tag.crossOrigin;
+          again.onload = again.onerror = done;
+          document.head.append(again);
+        });
+        if (!there(needs) && !('optional' in tag.dataset)) {
+          throw new Error(`${needs.split('.')[0]} didn't load from ${new URL(tag.src).host}. Check the internet connection, then load the page again.`);
+        }
+      }
+    }
+  </script>
 
   <style>
     :root {
@@ -896,6 +916,8 @@
         resetSteps();
 
         try {
+          await loadMissing();
+
           // Step 1: Read file
           setStep('step-read', 'active', `Reading ${file.name}...`);
           const markdown = await readFile(file);
